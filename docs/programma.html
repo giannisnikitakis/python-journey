@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πρόγραμμα · Γιάννης</title>
+<meta name="description" content="Το εβδομαδιαίο πρόγραμμα του Γιάννη: σχολείο και δραστηριότητες.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Γιάννης<span class="dot">.</span></a>
+  <nav>
+    <a href="index.html">Αρχική</a>
+    <a href="index.html#mathimata">Μαθήματα</a>
+    <a href="programma.html" aria-current="page">Πρόγραμμα</a>
+    <a href="viografiko.html">Βιογραφικό</a>
+  </nav>
+</header>
+<main>
+
+<section class="hero dark" data-mark="7" style="margin-top:24px;padding-bottom:34px">
+  <p class="kicker">Η εβδομάδα μου</p>
+  <h1>Πρόγραμμα</h1>
+  <p class="tag" style="margin-bottom:0">Σήμερα είναι <span id="todayName"></span>. Η σημερινή μέρα είναι σημειωμένη με πορτοκαλί.</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Σχολείο</h2><span class="when">Δευτέρα – Παρασκευή</span></div>
+  <div class="tablewrap"><table class="school" id="school"></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Όλη η εβδομάδα</h2><span class="when">08:00 – 22:00</span></div>
+  <div class="week" id="week"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Μέρα με τη μέρα</h2></div>
+  <div class="days" id="days"></div>
+</section>
+</main>
+<footer class="foot">Φτιαγμένο με HTML, Python και πολλή περιέργεια · <a href="https://github.com/giannisnikitakis">github.com/giannisnikitakis</a></footer>
+<script src="site.js"></script>
+</body>
+</html>
