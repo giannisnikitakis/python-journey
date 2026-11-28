@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φύλλο μαθητή · Εβδομάδα 6 — Όταν διαλύεται η ζάχαρη, χάνεται;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16211f;
+  --ink-soft:#4a5a56;
+  --ink-faint:#7c8d88;
+  --ground:#f1f4f0;
+  --sheet:#ffffff;
+  --rule:#d5ded7;
+  --rule-strong:#b6c3ba;
+
+  --green:#0f5d52;
+  --green-wash:#e7f0ec;
+  --amber:#a8571f;
+  --amber-wash:#f8efe4;
+  --indigo:#31456b;
+  --indigo-wash:#e8ecf4;
+  --wrong:#9c3535;
+  --wrong-wash:#f7e9e9;
+
+  --serif:'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --nav-h:60px;
+  --side-w:288px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:18.5px; line-height:1.68; -webkit-font-smoothing:antialiased}
+
+/* Nav */
+.nav{position:fixed; inset:0 0 auto 0; height:var(--nav-h); z-index:50; display:flex; align-items:center; gap:16px; padding:0 20px; background:var(--green); color:#eaf2ef; border-bottom:1px solid #0a463e}
+.nav-title{font-family:var(--serif); font-weight:700; font-size:1.06rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav-title span{display:block; font-family:var(--sans); font-weight:400; font-size:.7rem; color:#9dc4b9; line-height:1.2; margin-top:1px}
+.nav-title a{color:inherit; text-decoration:none}
+.nav-title a:hover{text-decoration:underline; text-underline-offset:3px}
+.burger{display:none; background:none; border:1px solid rgba(255,255,255,.28); color:inherit; border-radius:5px; width:36px; height:34px; cursor:pointer; font-size:1.05rem; line-height:1; flex:0 0 auto}
+.nav-spacer{flex:1}
+.nav-actions{display:flex; gap:8px; font-family:var(--sans); flex:0 0 auto}
+.nav-btn{font-family:var(--sans); font-size:.78rem; font-weight:500; background:transparent; color:#c9e0d8; border:1px solid rgba(255,255,255,.25); border-radius:5px; padding:8px 13px; cursor:pointer; text-decoration:none; display:inline-block}
+.nav-btn:hover{background:rgba(255,255,255,.1); color:#fff}
+.nav-btn.solid{background:#eaf2ef; color:var(--green); border-color:#eaf2ef}
+.nav-btn.solid:hover{background:#fff}
+:focus-visible{outline:2.5px solid #f0b27a; outline-offset:2px}
+
+/* Sidebar */
+.side{position:fixed; top:var(--nav-h); bottom:0; left:0; width:var(--side-w); z-index:40; overflow-y:auto; background:var(--sheet); border-right:1px solid var(--rule); font-family:var(--sans); padding:20px 0 48px}
+.side h2{font-family:var(--sans); font-size:.72rem; font-weight:600; color:var(--ink-faint); margin:22px 20px 8px; padding-top:14px; border-top:1px solid var(--rule)}
+.side h2:first-child{border-top:0; padding-top:0; margin-top:4px}
+.side ol{list-style:none; margin:0; padding:0}
+.side a{display:grid; grid-template-columns:30px 1fr; align-items:baseline; gap:4px; padding:6px 20px 6px 16px; text-decoration:none; color:var(--ink-soft); font-size:.83rem; line-height:1.35; border-left:3px solid transparent}
+.side a:hover{background:var(--green-wash); color:var(--ink)}
+.side .num{font-variant-numeric:tabular-nums; font-size:.74rem; color:var(--ink-faint)}
+.side a[aria-current="page"]{border-left-color:var(--green); background:var(--green-wash); color:var(--green); font-weight:600}
+.side a[aria-current="page"] .num{color:var(--green)}
+.side a.pending{color:#9aa8a3}
+.side a.pending .ttl::after{content:''; display:inline-block; width:5px; height:5px; margin-left:7px; border:1px solid #c2cec8; border-radius:50%; vertical-align:.12em}
+.side-note{font-size:.72rem; color:var(--ink-faint); line-height:1.5; margin:20px 20px 0; padding-top:14px; border-top:1px solid var(--rule)}
+
+/* Layout */
+.wrap{margin-left:var(--side-w); padding-top:var(--nav-h)}
+main{max-width:800px; margin:0 auto; padding:0 32px 120px}
+
+/* Hero */
+.hero{padding:52px 0 32px; border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green); margin:0 0 10px}
+.hero h1{font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.8vw,3rem); line-height:1.12; margin:0 0 18px; letter-spacing:-.012em; max-width:15ch}
+.hero-lede{font-size:1.14rem; color:var(--ink-soft); max-width:58ch; margin:0}
+
+figure.vials{margin:32px 0 0; padding:24px 20px 18px; background:var(--sheet); border:1px solid var(--rule); border-radius:8px}
+figure.vials svg{display:block; width:100%; height:auto; max-width:620px; margin:0 auto}
+figure.vials figcaption{font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); margin-top:14px; text-align:center}
+
+/* Sections */
+section{padding-top:48px}
+h2.sec{font-family:var(--serif); font-weight:700; font-size:1.66rem; line-height:1.2; margin:0 0 6px; letter-spacing:-.008em}
+.sec-sub{font-family:var(--sans); font-size:.8rem; color:var(--ink-faint); margin:0 0 22px}
+h3{font-family:var(--serif); font-weight:700; font-size:1.22rem; margin:30px 0 8px}
+p{margin:0 0 14px; max-width:66ch}
+a.link{color:var(--indigo); text-underline-offset:3px}
+a.link:hover{background:var(--indigo-wash)}
+ul,ol.body{max-width:64ch; padding-left:22px; margin:0 0 16px}
+li{margin-bottom:7px}
+
+/* Rule box */
+.rulebox{border:2px solid var(--green); border-radius:9px; background:var(--green-wash); padding:20px 24px; margin:22px 0}
+.rulebox p{margin:0; font-size:1.16rem; font-weight:500; font-style:italic; max-width:none}
+.rulebox .bt{font-family:var(--sans); font-size:.76rem; font-weight:600; font-style:normal; color:var(--green); margin-bottom:8px; display:block}
+
+.box{border:1px solid var(--rule); border-left-width:4px; border-radius:0 8px 8px 0; background:var(--sheet); padding:16px 20px; margin:20px 0}
+.box p:last-child{margin-bottom:0}
+.box .bt{font-family:var(--sans); font-size:.78rem; font-weight:600; margin:0 0 6px}
+.box.safety{border-left-color:var(--amber); background:var(--amber-wash)}
+.box.safety .bt{color:var(--amber)}
+.box.digital{border-left-color:var(--indigo); background:var(--indigo-wash)}
+.box.digital .bt{color:var(--indigo)}
+
+/* Worksheet fields */
+.sheet{background:var(--sheet); border:1px solid var(--rule); border-radius:9px; padding:20px 22px; margin:20px 0}
+table.obs{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.82rem}
+table.obs th{background:var(--green-wash); color:var(--green); font-weight:600; font-size:.73rem; padding:8px 8px; text-align:right; border:1px solid var(--rule)}
+table.obs td{border:1px solid var(--rule); padding:0}
+table.obs td.n{width:34px; text-align:center; color:var(--ink-faint); font-variant-numeric:tabular-nums; padding:6px 0; background:#fafcfa}
+table.obs input{width:100%; border:0; background:transparent; font-family:var(--sans); font-size:.83rem; color:var(--ink); padding:9px 8px; min-width:0}
+table.obs input:focus{background:#fffbf0; outline:2px solid var(--green); outline-offset:-2px}
+
+.field{margin:16px 0}
+.field label{display:block; font-family:var(--sans); font-size:.83rem; font-weight:500; margin-bottom:6px; color:var(--ink)}
+.field .hintline{font-family:var(--sans); font-size:.78rem; color:var(--ink-faint); margin:-2px 0 7px}
+textarea, input.line{
+  width:100%; font-family:var(--serif); font-size:1rem; color:var(--ink);
+  background:#fdfefd; border:1px solid var(--rule); border-radius:6px; padding:10px 12px; line-height:1.6;
+}
+textarea{resize:vertical; min-height:88px}
+textarea:focus, input.line:focus{outline:2px solid var(--green); outline-offset:-1px; background:#fffbf0}
+ol.rules{list-style:none; counter-reset:r; padding:0; margin:12px 0 0; max-width:none}
+ol.rules li{counter-increment:r; display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:center; margin-bottom:9px}
+ol.rules li::before{content:counter(r) '.'; font-family:var(--sans); font-size:.85rem; color:var(--green); font-weight:600}
+.signrow{display:flex; gap:22px; margin-top:20px; flex-wrap:wrap}
+.signrow div{flex:1 1 200px}
+.signrow span{display:block; font-family:var(--sans); font-size:.74rem; color:var(--ink-faint); margin-top:5px}
+.signline{border-bottom:1.5px solid var(--rule-strong); height:34px}
+
+/* Questions to think about */
+.ask{margin:16px 0; padding:0; list-style:none; max-width:64ch; border-top:1px solid var(--rule)}
+.ask li{margin:0; padding:12px 4px 12px 34px; border-bottom:1px solid var(--rule); position:relative; font-style:italic; font-size:1.03rem; line-height:1.55}
+.ask li::before{content:'?'; position:absolute; left:6px; top:12px; font-family:var(--sans); font-style:normal; font-weight:600; font-size:.86rem; color:var(--green)}
+
+/* Glossary */
+table.gloss{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.85rem; margin-top:6px}
+table.gloss th{background:var(--green-wash); color:var(--green); font-size:.73rem; font-weight:600; padding:8px 10px; text-align:right; border:1px solid var(--rule)}
+table.gloss td{border:1px solid var(--rule); padding:8px 10px; text-align:right}
+table.gloss td.en{font-style:italic; color:var(--ink-soft)}
+table.gloss td.blank{height:34px; background:#fafcfa}
+
+/* ── Quiz ── */
+.qcard{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:20px 22px; margin-bottom:14px}
+.qhead{display:flex; gap:12px; align-items:baseline; margin-bottom:14px}
+.qnum{font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green); flex:0 0 auto; padding-top:2px}
+.qtext{font-size:1.07rem; font-weight:500; margin:0; max-width:none}
+.opts{display:flex; flex-direction:column; gap:8px}
+.opt{
+  display:flex; gap:11px; align-items:flex-start; width:100%; text-align:right;
+  font-family:var(--sans); font-size:.92rem; line-height:1.5; color:var(--ink);
+  background:#fbfdfb; border:1.5px solid var(--rule); border-radius:7px;
+  padding:11px 14px; cursor:pointer; transition:border-color .12s ease, background .12s ease;
+}
+.opt:hover:not([disabled]){border-color:var(--rule-strong); background:#fff}
+.opt .mark{
+  flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--rule-strong);
+  display:flex; align-items:center; justify-content:center; font-size:.8rem; line-height:1; margin-top:1px;
+  font-weight:600; color:transparent;
+}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--green); background:var(--green-wash); color:var(--green); font-weight:500}
+.opt.correct .mark{border-color:var(--green); background:var(--green); color:#fff}
+.opt.incorrect{border-color:var(--wrong); background:var(--wrong-wash); color:var(--wrong)}
+.opt.incorrect .mark{border-color:var(--wrong); background:var(--wrong); color:#fff}
+.opt.dim{opacity:.5}
+.verdict{margin-top:14px; padding-top:13px; border-top:1px solid var(--rule); display:none}
+.verdict.show{display:block}
+.verdict .vt{font-family:var(--sans); font-size:.86rem; font-weight:600; margin:0 0 5px}
+.verdict.ok .vt{color:var(--green)}
+.verdict.no .vt{color:var(--wrong)}
+.verdict p.why{margin:0; font-size:1rem; color:var(--ink-soft); max-width:60ch}
+.hintbtn{
+  font-family:var(--sans); font-size:.76rem; background:transparent; border:1px solid var(--rule);
+  border-radius:5px; color:var(--ink-faint); padding:5px 10px; cursor:pointer; margin-top:12px;
+}
+.hintbtn:hover{color:var(--green); border-color:var(--green)}
+.hinttext{font-family:var(--sans); font-size:.84rem; color:var(--ink-soft); margin:10px 0 0; display:none; font-style:italic}
+.hinttext.show{display:block}
+
+.score{
+  background:var(--sheet); border:2px solid var(--green); border-radius:10px;
+  padding:22px 24px; margin-top:18px; display:none;
+}
+.score.show{display:block}
+.score h3{margin:0 0 6px; font-size:1.3rem}
+.score p{margin:0; color:var(--ink-soft); max-width:58ch}
+.score .big{font-family:var(--sans); font-size:2.4rem; font-weight:600; color:var(--green); line-height:1; margin-bottom:10px; font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex; gap:9px; flex-wrap:wrap; margin:18px 0 0; font-family:var(--sans)}
+.tool{font-family:var(--sans); font-size:.8rem; font-weight:500; background:var(--sheet); color:var(--green); border:1.5px solid var(--green); border-radius:6px; padding:8px 15px; cursor:pointer}
+.tool:hover{background:var(--green); color:#fff}
+.tool.ghost{border-color:var(--rule-strong); color:var(--ink-soft)}
+.tool.ghost:hover{background:var(--ink-soft); color:#fff; border-color:var(--ink-soft)}
+
+.foot{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule); font-family:var(--sans); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.foot a{color:var(--green); text-decoration:none; font-weight:500}
+.foot a:hover{text-decoration:underline}
+
+.scrim{position:fixed; inset:var(--nav-h) 0 0 0; background:rgba(22,33,31,.42); z-index:35; display:none}
+.scrim.on{display:block}
+
+@media (max-width:1040px){
+  .burger{display:block}
+  .side{transform:translateX(-100%); transition:transform .22s ease; box-shadow:0 0 40px rgba(0,0,0,.14)}
+  .side.open{transform:translateX(0)}
+  .wrap{margin-left:0}
+  main{padding:0 22px 90px}
+  .nav-btn.hideable{display:none}
+}
+@media (max-width:620px){
+  body{font-size:17.5px}
+  .nav{gap:10px; padding:0 12px}
+  .nav-title{font-size:.94rem}
+  .nav-title span{display:none}
+  table.obs{font-size:.75rem}
+  table.obs input{font-size:.76rem; padding:8px 5px}
+  .sheet{padding:14px}
+}
+@media print{
+  .nav,.side,.scrim,.toolbar,.hintbtn{display:none!important}
+  .wrap{margin:0; padding:0}
+  main{max-width:none; padding:0}
+  body{background:#fff; font-size:11pt}
+  section{page-break-inside:auto; padding-top:20px}
+  h2.sec{page-break-after:avoid}
+  .sheet,.box,.qcard,figure.vials,.rulebox{page-break-inside:avoid}
+  textarea,input.line{min-height:64px; background:#fff}
+  .verdict{display:none!important}
+  a.link::after{content:' (' attr(href) ')'; font-size:8pt; color:#555}
+}
+.meas{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.84rem}
+.meas th{background:var(--green-wash); color:var(--green); font-size:.73rem; font-weight:600; padding:8px; text-align:right; border:1px solid var(--rule); position:sticky; top:0}
+.meas td{border:1px solid var(--rule); padding:0}
+.meas td.lbl{padding:8px 10px; text-align:right; background:#fafcfb; color:var(--ink-soft)}
+.meas input{width:100%; border:0; background:transparent; font-family:var(--sans); font-size:.84rem; padding:9px 10px}
+.meas input:focus{background:#fffbf0; outline:2px solid var(--green); outline-offset:-2px}
+@media print{ .meas th{position:static} #pbox .toolbar{display:none} }
+button.yn{font-family:var(--sans);font-size:.78rem;min-width:52px;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink-faint);cursor:pointer}
+button.yn.yes{background:var(--green-wash);color:var(--green);border-color:var(--green);font-weight:600}
+button.yn.no{background:#fbf3ea;color:var(--amber);border-color:#e3c9b1}
+@media print{ #mixbox .toolbar, #mixbox select{display:none} }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <button class="burger" id="burger" aria-label="Άνοιγμα καταλόγου μαθημάτων" aria-expanded="false">☰</button>
+  <h1 class="nav-title"><a href="ximeia.html" title="Όλα τα μαθήματα">Μαθήματα Χημείας Β΄ Γυμνασίου</a><span>Φύλλο μαθητή</span></h1>
+  <div class="nav-spacer"></div>
+  <div class="nav-actions">
+    <a class="nav-btn hideable" href="mathima-06.html">Οδηγός καθηγητή</a>
+    <button class="nav-btn solid" id="printBtn">Εκτύπωση</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<nav class="side" id="side" aria-label="Κατάλογος μαθημάτων">
+  <h2>Ενότητα 1 · Εισαγωγή στη Χημεία</h2>
+  <ol>
+    <li><a href="mathima-01-mathitis.html"><span class="num">01</span><span class="ttl">Τι είναι η Χημεία &amp; το εργαστήριο</span></a></li>
+    <li><a href="mathima-02-mathitis.html"><span class="num">02</span><span class="ttl">Καταστάσεις των υλικών</span></a></li>
+    <li><a href="mathima-03-mathitis.html"><span class="num">03</span><span class="ttl">Φυσικές ιδιότητες — πυκνότητα</span></a></li>
+  </ol>
+  <h2>Ενότητα 2 · Από το νερό στο άτομο</h2>
+  <ol>
+    <li><a href="mathima-04-mathitis.html"><span class="num">04</span><span class="ttl">Το νερό στη ζωή μας</span></a></li>
+    <li><a href="mathima-05-mathitis.html"><span class="num">05</span><span class="ttl">Το νερό ως διαλύτης — Μείγματα</span></a></li>
+    <li><a href="mathima-06-mathitis.html" aria-current="page"><span class="num">06</span><span class="ttl">Διαλύματα — η διάλυση</span></a></li>
+    <li><a href="mathima-07-mathitis.html"><span class="num">07</span><span class="ttl">Περιεκτικότητα % w/w</span></a></li>
+    <li><a href="mathima-08-mathitis.html" class="pending"><span class="num">08</span><span class="ttl">Περιεκτικότητα % w/v</span></a></li>
+    <li><a href="mathima-09-mathitis.html" class="pending"><span class="num">09</span><span class="ttl">% v/v και αραίωση</span></a></li>
+    <li><a href="mathima-10-mathitis.html" class="pending"><span class="num">10</span><span class="ttl">Ρύπανση του νερού</span></a></li>
+    <li><a href="mathima-11-mathitis.html" class="pending"><span class="num">11</span><span class="ttl">Διαχωρισμός μειγμάτων Ι</span></a></li>
+    <li><a href="mathima-12-mathitis.html" class="pending"><span class="num">12</span><span class="ttl">Διαχωρισμός μειγμάτων ΙΙ</span></a></li>
+    <li><a href="mathima-13-mathitis.html" class="pending"><span class="num">13</span><span class="ttl">Εμπέδωση &amp; έρευνα νερού</span></a></li>
+    <li><a href="mathima-14-mathitis.html" class="pending"><span class="num">14</span><span class="ttl">Ηλεκτρόλυση του νερού</span></a></li>
+    <li><a href="mathima-15-mathitis.html" class="pending"><span class="num">15</span><span class="ttl">Φυσικές σταθερές των ουσιών</span></a></li>
+    <li><a href="mathima-16-mathitis.html" class="pending"><span class="num">16</span><span class="ttl">Χημική αντίδραση</span></a></li>
+    <li><a href="mathima-17-mathitis.html" class="pending"><span class="num">17</span><span class="ttl">Άτομα &amp; μόρια</span></a></li>
+    <li><a href="mathima-18-mathitis.html" class="pending"><span class="num">18</span><span class="ttl">Υποατομικά σωματίδια — ιόντα</span></a></li>
+    <li><a href="mathima-19-mathitis.html" class="pending"><span class="num">19</span><span class="ttl">Σύμβολα &amp; Περιοδικός Πίνακας</span></a></li>
+    <li><a href="mathima-20-mathitis.html" class="pending"><span class="num">20</span><span class="ttl">Χημική εξίσωση — διατήρηση μάζας</span></a></li>
+    <li><a href="mathima-21-mathitis.html" class="pending"><span class="num">21</span><span class="ttl">Εμπέδωση &amp; project ατόμου</span></a></li>
+  </ol>
+  <h2>Ενότητα 3 · Ατμοσφαιρικός αέρας</h2>
+  <ol>
+    <li><a href="mathima-22-mathitis.html" class="pending"><span class="num">22</span><span class="ttl">Σύσταση του ατμοσφαιρικού αέρα</span></a></li>
+    <li><a href="mathima-23-mathitis.html" class="pending"><span class="num">23</span><span class="ttl">Οξυγόνο</span></a></li>
+    <li><a href="mathima-24-mathitis.html" class="pending"><span class="num">24</span><span class="ttl">Διοξείδιο του άνθρακα</span></a></li>
+    <li><a href="mathima-25-mathitis.html" class="pending"><span class="num">25</span><span class="ttl">Ρύπανση του αέρα — αιθαλομίχλη</span></a></li>
+    <li><a href="mathima-26-mathitis.html" class="pending"><span class="num">26</span><span class="ttl">Project ποιότητας αέρα</span></a></li>
+  </ol>
+  <h2>Ενότητα 4 · Έδαφος</h2>
+  <ol>
+    <li><a href="mathima-27-mathitis.html" class="pending"><span class="num">27</span><span class="ttl">Έδαφος &amp; υπέδαφος</span></a></li>
+    <li><a href="mathima-28-mathitis.html" class="pending"><span class="num">28</span><span class="ttl">Ρύπανση του εδάφους</span></a></li>
+    <li><a href="mathima-29-mathitis.html" class="pending"><span class="num">29</span><span class="ttl">Project εδάφους &amp; ολοκλήρωση</span></a></li>
+  </ol>
+  <h2>Κλείσιμο</h2>
+  <ol>
+    <li><a href="mathima-30-mathitis.html" class="pending"><span class="num">30</span><span class="ttl">Τελική σύνθεση &amp; portfolio</span></a></li>
+  </ol>
+  <p class="side-note">Ο κύκλος σημαίνει ότι το φύλλο αυτού του μαθήματος δεν έχει γραφτεί ακόμη.</p>
+</nav>
+
+<div class="wrap">
+<main>
+
+  <div class="hero">
+    <p class="kicker">Εβδομάδα 6 · Φύλλο μαθητή</p>
+    <h1>Όταν διαλύεται η ζάχαρη, χάνεται;</h1>
+    <p class="hero-lede">Ρίχνεις ζάχαρη στο νερό, ανακατεύεις, και σε λίγο δεν τη βλέπεις πουθενά. Πού πήγε; Σήμερα θα το ελέγξεις με τη ζυγαριά — και θα βρεις άλλα δύο πράγματα που δεν περιμένεις.</p>
+
+    <figure class="vials">
+      <svg viewBox="0 0 300 170" role="img" aria-label="Ζυγαριά με ποτήρι νερό και ζάχαρη δίπλα">
+        <g font-family="'IBM Plex Sans',sans-serif" font-size="12" text-anchor="middle">
+          <g transform="translate(50,0)">
+            <rect x="0" y="120" width="200" height="16" rx="3" fill="#4a5a56"/><rect x="60" y="138" width="80" height="22" rx="3" fill="#16211f"/><text x="100" y="153" fill="#7fe0c3" font-size="12">220,0 g</text>
+            <rect x="30" y="60" width="70" height="60" rx="4" fill="#cfe5ee" stroke="#b6c3ba"/><path d="M120 120 L150 100 L180 120 Z" fill="#f4efe3" stroke="#b6c3ba"/>
+            <text x="100" y="40" fill="#0f5d52" font-weight="600">πριν</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>200 g νερό και 20 g ζάχαρη, μαζί πάνω στη ζυγαριά. Τι θα δείξει όταν η ζάχαρη διαλυθεί;</figcaption>
+    </figure>
+  </div>
+
+  <section id="xanetai">
+    <h2 class="sec">Χάνεται;</h2>
+    <p class="sec-sub">Ζυγαριά πριν και μετά</p>
+    <div class="sheet">
+      <table class="meas">
+        <thead><tr><th style="width:40%"></th><th>Μάζα (g)</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Νερό + ζάχαρη χωριστά (πριν)</td><td><input type="text" inputmode="decimal" aria-label="μάζα πριν"></td></tr>
+          <tr><td class="lbl">Ζαχαρόνερο (μετά)</td><td><input type="text" inputmode="decimal" aria-label="μάζα μετά"></td></tr>
+        </tbody>
+      </table>
+      <div class="field"><label for="x1">Πρόβλεψη, πριν τη ρίξεις: η ζυγαριά θα δείξει λιγότερο, το ίδιο ή περισσότερο; Γιατί;</label><input class="line" id="x1" type="text"></div>
+      <div class="field" style="margin-bottom:0"><label for="x2">Τι έγινε; Πού είναι τώρα η ζάχαρη; Πώς θα την έπαιρνες πίσω;</label><textarea id="x2"></textarea></div>
+    </div>
+  </section>
+
+  <section id="pena">
+    <h2 class="sec">50 + 50 = ;</h2>
+    <p class="sec-sub">Νερό και οινόπνευμα σε ογκομετρικούς κυλίνδρους</p>
+    <div class="box safety">
+      <p class="bt">Ασφάλεια</p>
+      <p>Το <strong>οινόπνευμα είναι εύφλεκτο</strong>: καμία φλόγα και κανένας ζεστός βραστήρας κοντά. Δεν δοκιμάζεις τίποτα σήμερα — ούτε το ζαχαρόνερο. Το ζεστό νερό το ρίχνει ο ενήλικας.</p>
+    </div>
+    <div class="sheet">
+      <div class="field" style="margin-top:0"><label for="p1">Πρόβλεψη: 50 mL νερό + 50 mL οινόπνευμα = ……… mL</label><input class="line" id="p1" type="text"></div>
+      <div class="field"><label for="p2">Τι διάβασες στον κύλινδρο; Ακούμπησε τον κύλινδρο — τι νιώθεις;</label><input class="line" id="p2" type="text"></div>
+      <div class="field" style="margin-bottom:0"><label for="p3">Ένα ποτήρι ρεβίθια και ένα ποτήρι ρύζι μαζί: γεμίζουν δύο ποτήρια; Τι σου λέει αυτό για τα μόρια του νερού και του οινοπνεύματος;</label><textarea id="p3"></textarea></div>
+    </div>
+  </section>
+
+  <section id="xoraei">
+    <h2 class="sec">Πόσο χωράει;</h2>
+    <p class="sec-sub">Αλάτι και ζάχαρη σε 20 g νερό, κρύο και ζεστό</p>
+    <p>Ζυγίζεις το βαζάκι με την ουσία. Ρίχνεις λίγη-λίγη στο νερό και ανακατεύεις, μέχρι να μένουν κόκκοι στον πάτο όσο κι αν ανακατεύεις. Ξαναζυγίζεις το βαζάκι. Η διαφορά είναι πόσο έριξες.</p>
+    <div class="sheet">
+      <div style="overflow-x:auto">
+        <table class="meas" id="solTable" style="min-width:560px">
+          <thead><tr><th style="width:28%">Πείραμα</th><th>Βαζάκι πριν (g)</th><th>Βαζάκι μετά (g)</th><th>Διαλύθηκαν σε 20 g νερό</th><th>Σε 100 g νερό</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">Αλάτι · δωματίου</td><td><input type="text" inputmode="decimal" aria-label="αλάτι κρύο πριν"></td><td><input type="text" inputmode="decimal" aria-label="αλάτι κρύο μετά"></td><td class="lbl out"></td><td class="lbl out"></td></tr>
+            <tr><td class="lbl">Αλάτι · ζεστό</td><td><input type="text" inputmode="decimal" aria-label="αλάτι ζεστό πριν"></td><td><input type="text" inputmode="decimal" aria-label="αλάτι ζεστό μετά"></td><td class="lbl out"></td><td class="lbl out"></td></tr>
+            <tr><td class="lbl">Ζάχαρη · δωματίου</td><td><input type="text" inputmode="decimal" aria-label="ζάχαρη κρύο πριν"></td><td><input type="text" inputmode="decimal" aria-label="ζάχαρη κρύο μετά"></td><td class="lbl out"></td><td class="lbl out"></td></tr>
+            <tr><td class="lbl">Ζάχαρη · ζεστό</td><td><input type="text" inputmode="decimal" aria-label="ζάχαρη ζεστό πριν"></td><td><input type="text" inputmode="decimal" aria-label="ζάχαρη ζεστό μετά"></td><td class="lbl out"></td><td class="lbl out"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="field"><label for="c1">Ποια ουσία «χωράει» περισσότερο στο νερό; Πόσες φορές περισσότερο;</label><input class="line" id="c1" type="text"></div>
+      <div class="field" style="margin-bottom:0"><label for="c2">Τι έκανε η ζέστη στο αλάτι; Τι έκανε στη ζάχαρη; Σε εκπλήσσει;</label><textarea id="c2"></textarea></div>
+    </div>
+    <div class="rulebox">
+      <span class="bt">Οι λέξεις</span>
+      <p><strong>Διαλύτης</strong>: αυτό που διαλύει. <strong>Διαλυμένη ουσία</strong>: αυτό που διαλύεται. Ένα διάλυμα είναι <strong>κορεσμένο</strong> όταν δεν χωράει άλλη ουσία σε αυτή τη θερμοκρασία, και <strong>ακόρεστο</strong> όταν χωράει κι άλλη. <strong>Διαλυτότητα</strong>: πόσα γραμμάρια χωράνε το πολύ σε 100 g νερό, σε ορισμένη θερμοκρασία.</p>
+    </div>
+  </section>
+
+  <section id="ergastirio">
+    <h2 class="sec">Το εργαστήριο διαλυτότητας</h2>
+    <p class="sec-sub">100 g νερό, μια θερμοκρασία, και όση ουσία θέλεις</p>
+    <div class="box digital">
+      <p class="bt">Πώς δουλεύει</p>
+      <p>Διάλεξε ουσία, θερμοκρασία και πόσα γραμμάρια ρίχνεις σε 100 g νερό. Αριστερά το ποτήρι· δεξιά η <strong>καμπύλη διαλυτότητας</strong> της ουσίας, από πραγματικές μετρήσεις, και μια κουκκίδα που δείχνει πού είσαι. Το κουμπί <em>Ψύξη</em> κατεβάζει σιγά-σιγά τη θερμοκρασία.</p>
+    </div>
+    <div class="sheet" id="sbox">
+      <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-bottom:10px">
+        <label>Ουσία <select id="subSel" style="font:inherit;padding:4px 6px;border:1px solid var(--rule);border-radius:4px"></select></label>
+      </div>
+      <canvas id="solCv" width="700" height="290" aria-label="Ποτήρι και καμπύλη διαλυτότητας" style="display:block;width:100%;border:1px solid var(--rule);border-radius:6px;background:#fbfdfc"></canvas>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:12px;font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)">
+        <label>Θερμοκρασία: <b id="tLab" style="color:var(--green)">20</b> °C<input type="range" id="tSl" min="0" max="100" step="1" value="20" style="width:100%;accent-color:var(--green)"></label>
+        <label>Έριξα: <b id="gLab" style="color:var(--green)">20</b> g<input type="range" id="gSl" min="0" max="500" step="1" value="20" style="width:100%;accent-color:var(--green)"></label>
+      </div>
+      <p id="solState" style="font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--green);margin:10px 0 0"></p>
+      <div class="toolbar" style="margin-top:10px"><button class="tool" id="coolBtn">Ψύξη ▾</button><button class="tool ghost" id="stopBtn">Σταμάτα</button></div>
+    </div>
+    <div class="sheet">
+      <div class="field" style="margin-top:0"><label for="e1">Βρες τη διαλυτότητα του αλατιού στους 20 °C και στους 80 °C. Πόσο συμφωνεί με τη μέτρησή σου (στήλη «σε 100 g νερό»);</label><textarea id="e1"></textarea></div>
+      <div class="field"><label for="e2">Νιτρικό κάλιο: 100 g, στους 60 °C. Πάτα <em>Ψύξη</em>. Σε ποια θερμοκρασία αρχίζουν να εμφανίζονται κρύσταλλοι; Πόσα γραμμάρια κρυστάλλων έχεις στους 20 °C;</label><textarea id="e2"></textarea></div>
+      <div class="field" style="margin-bottom:0"><label for="e3">Δοκίμασε το ίδιο με αλάτι. Γιατί η ψύξη δεν δίνει σχεδόν καθόλου κρυστάλλους εδώ;</label><textarea id="e3"></textarea></div>
+    </div>
+  </section>
+
+  <section id="taxytita">
+    <h2 class="sec">Πιο γρήγορα ή πιο πολύ;</h2>
+    <p class="sec-sub">Τρία ποτήρια, ίδια ποσότητα ζάχαρης</p>
+    <div class="sheet">
+      <table class="meas">
+        <thead><tr><th style="width:44%">Ποτήρι</th><th>Χρόνος μέχρι να διαλυθεί</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">α · κύβος ζάχαρης, χωρίς ανακάτεμα</td><td><input type="text" aria-label="χρόνος α"></td></tr>
+          <tr><td class="lbl">β · κρυσταλλική ζάχαρη, χωρίς ανακάτεμα</td><td><input type="text" aria-label="χρόνος β"></td></tr>
+          <tr><td class="lbl">γ · κρυσταλλική ζάχαρη, με ανακάτεμα</td><td><input type="text" aria-label="χρόνος γ"></td></tr>
+        </tbody>
+      </table>
+      <div class="field" style="margin-bottom:0"><label for="r1">Όταν τελικά διαλυθεί ο κύβος, θα έχει διαλυθεί λιγότερη, ίδια ή περισσότερη ζάχαρη από το ποτήρι γ; Τι αλλάζει λοιπόν το ανακάτεμα — το «πόσο» ή το «πόσο γρήγορα»;</label><textarea id="r1"></textarea></div>
+    </div>
+  </section>
+
+  <section id="tetradio">
+    <h2 class="sec">Το τετράδιο της εβδομάδας</h2>
+    <p class="sec-sub">Αναλογίες στο χαρτί, καμπύλες και κρυστάλλωση σε Python</p>
+    <div class="box digital">
+      <p class="bt">Άνοιξέ το στο Colab</p>
+      <p><a class="link" href="https://colab.research.google.com/github/giannisnikitakis/python-journey/blob/main/notebooks/ximeia-06-dialysi.ipynb">ximeia-06-dialysi.ipynb</a> — πρώτη δουλειά: <em>Αρχείο → Αποθήκευση αντιγράφου στο Drive</em>.</p>
+    </div>
+    <p>Στο <strong>Μέρος Α</strong>: διατήρηση της μάζας, πόσο χωράει σε 50 g νερό, πόσοι κρύσταλλοι βγαίνουν με την ψύξη. Στο <strong>Μέρος Β</strong>: ζωγραφίζεις τις τρεις καμπύλες διαλυτότητας, γράφεις μια συνάρτηση που βρίσκει τη διαλυτότητα σε <em>οποιαδήποτε</em> θερμοκρασία ανάμεσα στις μετρήσεις, και μια που λέει αν ένα διάλυμα είναι κορεσμένο.</p>
+  </section>
+
+  <section id="kouiz">
+    <h2 class="sec">Έλεγξε τον εαυτό σου</h2>
+    <p class="sec-sub">Πέντε ερωτήσεις. Κάνε κλικ σε μια απάντηση και θα δεις αμέσως αν είναι σωστή. Δεν μπαίνει βαθμός πουθενά.</p>
+    <div id="quiz"></div>
+    <div class="score" id="score" role="status" aria-live="polite">
+      <div class="big" id="scoreBig">0 / 5</div>
+      <h3 id="scoreTitle"></h3>
+      <p id="scoreText"></p>
+    </div>
+    <div class="toolbar"><button class="tool ghost" id="quizReset">Ξαναπροσπάθησε</button></div>
+  </section>
+
+  <section id="apostoli">
+    <h2 class="sec">Η αποστολή σου</h2>
+    <p class="sec-sub">Κρύσταλλοι στυπτηρίας</p>
+    <p>Σε ζεστό νερό, διάλυσε στυπτηρία μέχρι να μη διαλύεται άλλη. Δέσε μια κλωστή σε ένα μολύβι και άφησέ την να κρέμεται μέσα στο υγρό, χωρίς να ακουμπάει τον πάτο. Σκέπασε με χαρτί και άφησέ το σε ήσυχο σημείο. Φωτογράφισέ το κάθε μέρα, την ίδια ώρα. Η στυπτηρία δεν τρώγεται — πλένεις τα χέρια σου μετά.</p>
+    <div class="box">
+      <p class="bt" style="color:var(--green)">Στο τετράδιο</p>
+      <p>Ζωγράφισε τις καμπύλες διαλυτότητας του αλατιού και της ζάχαρης και σημείωσε πάνω τους τις δικές σου μετρήσεις. Και το σχέδιο με τα ρεβίθια και το ρύζι: γιατί 50 + 50 δεν κάνει πάντα 100.</p>
+    </div>
+    <div class="toolbar">
+      <button class="tool" id="printBtn2">Εκτύπωση φύλλου</button>
+      <button class="tool ghost" id="clearAll">Καθάρισε τι έγραψα</button>
+    </div>
+    <div class="foot">
+      <span>Εβδομάδα 6 από 30</span>
+      <a href="mathima-07-mathitis.html">Επόμενο: Περιεκτικότητα % w/w</a>
+    </div>
+  </section>
+
+
+</main>
+</div>
+
+<script>
+(function(){
+  function num(s){ s=(s||'').trim().replace(',','.'); var v=parseFloat(s); return isFinite(v)?v:null; }
+  function fmt(v,d){ return v.toFixed(d).replace('.',','); }
+  function fitc(cv){var dpr=window.devicePixelRatio||1,w=cv.clientWidth||cv.width,h=parseInt(cv.getAttribute('height'),10);
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return {c:c,w:w,h:h};}
+
+  /* ── Πίνακας «πόσο χωράει» ── */
+  document.getElementById('solTable').addEventListener('input',function(){
+    [].slice.call(this.querySelectorAll('tbody tr')).forEach(function(tr){
+      var ins=tr.querySelectorAll('input'), outs=tr.querySelectorAll('td.out'), a=num(ins[0].value), b=num(ins[1].value);
+      if(a!==null&&b!==null&&a>=b){ var d=a-b; outs[0].textContent=fmt(d,1)+' g'; outs[1].textContent=fmt(d*5,0)+' g'; }
+      else { outs[0].textContent=''; outs[1].textContent=''; }
+    });
+  });
+
+  /* ── Εργαστήριο διαλυτότητας: g ουσίας σε 100 g νερού (CRC / κλασικοί πίνακες) ── */
+  var TS=[0,20,40,60,80,100];
+  var SUBS=[
+    {n:'Αλάτι (χλωριούχο νάτριο)', s:[35.7,35.9,36.4,37.1,38.0,39.2], col:'#e8eef0', cr:'#ffffff'},
+    {n:'Ζάχαρη (σακχαρόζη)', s:[179,204,238,287,362,487], col:'#f2ecd9', cr:'#fbf8ef'},
+    {n:'Νιτρικό κάλιο (λίπασμα)', s:[13.3,31.6,63.9,110,169,246], col:'#e9eef7', cr:'#f5f7fb'}
+  ];
+  function solub(sub,T){
+    for(var i=0;i<TS.length-1;i++){ if(T<=TS[i+1]){ var f=(T-TS[i])/(TS[i+1]-TS[i]); return sub.s[i]+f*(sub.s[i+1]-sub.s[i]); } }
+    return sub.s[sub.s.length-1];
+  }
+  var subSel=document.getElementById('subSel'), tSl=document.getElementById('tSl'), gSl=document.getElementById('gSl'), solCv=document.getElementById('solCv');
+  SUBS.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.n;subSel.appendChild(o);});
+  function drawSol(){
+    var sub=SUBS[+subSel.value], T=+tSl.value, g=+gSl.value, S=solub(sub,T);
+    document.getElementById('tLab').textContent=T; document.getElementById('gLab').textContent=g;
+    var dissolved=Math.min(g,S), excess=Math.max(0,g-S);
+    var st=document.getElementById('solState');
+    st.textContent = excess>0.05 ? 'Κορεσμένο · διαλύθηκαν '+fmt(dissolved,1)+' g, έμειναν αδιάλυτα '+fmt(excess,1)+' g'
+                   : (Math.abs(g-S)<0.5 ? 'Μόλις κορεσμένο · διαλύθηκαν '+fmt(g,1)+' g' : 'Ακόρεστο · χωράνε άλλα '+fmt(S-g,1)+' g');
+    st.style.color = excess>0.05 ? 'var(--amber)' : 'var(--green)';
+    var o=fitc(solCv),c=o.c,w=o.w,h=o.h; c.clearRect(0,0,w,h);
+    /* ποτήρι */
+    var bx=24, bw=Math.min(170,w*0.26), by=40, bh=h-80;
+    var shade=Math.min(1,dissolved/Math.max(...sub.s));
+    c.fillStyle=sub.col; c.globalAlpha=0.35+0.65*shade; c.fillRect(bx,by+30,bw,bh-30); c.globalAlpha=1;
+    var seed=7; var prng=function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+    if(excess>0){ var pile=Math.min(bh*0.45, 8+Math.sqrt(excess)*4.5);
+      c.fillStyle=sub.cr; c.strokeStyle='#b8b09a';
+      for(var k=0;k<Math.min(160,excess*2+6);k++){ var px=bx+6+prng()*(bw-12), py=by+bh-4-prng()*pile*(1-Math.abs(px-(bx+bw/2))/(bw/2))*0.95;
+        c.beginPath(); c.rect(px-2.5,py-2.5,5,5); c.fill(); c.stroke(); } }
+    c.strokeStyle='#8fa59a'; c.lineWidth=2.5; c.beginPath(); c.moveTo(bx,by); c.lineTo(bx,by+bh); c.lineTo(bx+bw,by+bh); c.lineTo(bx+bw,by); c.stroke();
+    c.font='600 11px "IBM Plex Sans",sans-serif'; c.fillStyle='#0f5d52'; c.textAlign='center';
+    c.fillText('100 g νερό · '+T+' °C',bx+bw/2,by+bh+18);
+    /* θερμόμετρο */
+    var tx=bx+bw+18; c.fillStyle='#e7f0ec'; c.fillRect(tx,by,8,bh); c.fillStyle='#c0563a'; var th=bh*T/100; c.fillRect(tx,by+bh-th,8,th);
+    c.beginPath(); c.arc(tx+4,by+bh+6,7,0,Math.PI*2); c.fill();
+    /* καμπύλη */
+    var L=tx+70, R=w-14, Tp=14, B=36, gmax=Math.max(500,Math.ceil(Math.max(...sub.s)/100)*100);
+    if(+subSel.value===0) gmax=60; if(+subSel.value===2) gmax=300;
+    var gx=function(t){return L+t/100*(R-L);}, gy=function(v){return Tp+(1-Math.min(v,gmax)/gmax)*(h-Tp-B);};
+    c.strokeStyle='#e4ebe6'; c.lineWidth=1;
+    for(var t=0;t<=100;t+=20){c.beginPath();c.moveTo(gx(t),Tp);c.lineTo(gx(t),h-B);c.stroke();}
+    var step=gmax<=60?10:100;
+    for(var v=0;v<=gmax;v+=step){c.beginPath();c.moveTo(L,gy(v));c.lineTo(R,gy(v));c.stroke();}
+    c.font='10px "IBM Plex Sans",sans-serif'; c.fillStyle='#7c8d88';
+    c.textAlign='center'; for(var t2=0;t2<=100;t2+=20) c.fillText(t2+' °C',gx(t2),h-B+15);
+    c.textAlign='right'; for(var v2=0;v2<=gmax;v2+=step) c.fillText(v2+' g',L-6,gy(v2)+3);
+    c.fillStyle='#4a5a56'; c.font='600 10px "IBM Plex Sans",sans-serif'; c.textAlign='left'; c.fillText('g ανά 100 g νερό',L+4,Tp+10);
+    c.textAlign='right'; c.fillText('θερμοκρασία',R,h-B+29);
+    /* περιοχές */
+    c.fillStyle='rgba(168,87,31,.06)'; c.beginPath(); c.moveTo(gx(0),gy(gmax));
+    for(var t3=0;t3<=100;t3+=2) c.lineTo(gx(t3),gy(solub(sub,t3)));
+    c.lineTo(gx(100),gy(gmax)); c.closePath(); c.fill();
+    c.strokeStyle='#0f5d52'; c.lineWidth=2.4; c.beginPath();
+    for(var t4=0;t4<=100;t4+=1){ var X=gx(t4),Y=gy(solub(sub,t4)); if(t4===0)c.moveTo(X,Y); else c.lineTo(X,Y);} c.stroke();
+    c.fillStyle='#0f5d52'; TS.forEach(function(tt,i){c.beginPath();c.arc(gx(tt),gy(sub.s[i]),3,0,Math.PI*2);c.fill();});
+    c.font='italic 11px Alegreya,serif'; c.fillStyle='#a8571f'; c.textAlign='left'; c.fillText('κορεσμένο + αδιάλυτο',L+8,Tp+26);
+    c.fillStyle='#0f5d52'; c.textAlign='right'; c.fillText('ακόρεστο',R-6,h-B-8);
+    /* σημείο */
+    c.fillStyle=excess>0.05?'#a8571f':'#0f5d52'; c.strokeStyle='#fff'; c.lineWidth=2;
+    c.beginPath(); c.arc(gx(T),gy(g),6.5,0,Math.PI*2); c.fill(); c.stroke();
+  }
+  var coolT=null;
+  function stopCool(){ if(coolT){clearInterval(coolT);coolT=null;} }
+  document.getElementById('coolBtn').addEventListener('click',function(){
+    stopCool(); coolT=setInterval(function(){ var T=+tSl.value; if(T<=0){stopCool();return;} tSl.value=T-1; drawSol(); },140);
+  });
+  document.getElementById('stopBtn').addEventListener('click',stopCool);
+  subSel.addEventListener('change',function(){ var i=+subSel.value; gSl.max= i===0?60:(i===2?300:500); drawSol(); });
+  tSl.addEventListener('input',drawSol); gSl.addEventListener('input',drawSol);
+  window.addEventListener('resize',drawSol);
+  gSl.max=60; drawSol();
+
+  /* Quiz data */
+  var QS=[
+    {q:'Διαλύεις 20 g ζάχαρη σε 200 g νερό. Πόση είναι η μάζα του διαλύματος;',
+     hint:'Θυμήσου τη ζυγαριά.',
+     opts:['200 g','220 g','Λίγο λιγότερο από 220 g','180 g'],
+     a:1, ok:'Σωστά.', no:'Πού θα πήγαινε η ζάχαρη;',
+     why:'Η ζάχαρη δεν χάνεται: τα μόριά της σκορπίζουν ανάμεσα στα μόρια του νερού, αλλά είναι όλα εκεί και ζυγίζουν. 200 + 20 = 220 g. Στη χημεία η μάζα διατηρείται πάντα.'},
+    {q:'Ανακατεύεις 50 mL νερό με 50 mL οινόπνευμα. Τι όγκο παίρνεις;',
+     hint:'Ρεβίθια και ρύζι.',
+     opts:['Ακριβώς 100 mL','Λίγο λιγότερο από 100 mL','Περισσότερο από 100 mL','50 mL'],
+     a:1, ok:'Ναι.', no:'Θυμήσου τον κύλινδρο.',
+     why:'Τα μόρια του οινοπνεύματος και του νερού «ταιριάζουν» στα κενά το ένα του άλλου, σαν το ρύζι ανάμεσα στα ρεβίθια. Βγαίνουν περίπου 96–97 mL. Η μάζα προστίθεται πάντα· ο όγκος όχι πάντα.'},
+    {q:'Ζεσταίνεις το νερό από τους 20 στους 80 °C. Τι γίνεται με το πόση ουσία χωράει;',
+     hint:'Σύγκρινε αλάτι και ζάχαρη στο εργαστήριο.',
+     opts:['Αυξάνεται πολύ για όλες τις ουσίες','Εξαρτάται από την ουσία: η ζάχαρη πολύ, το αλάτι ελάχιστα','Μειώνεται πάντα','Δεν αλλάζει ποτέ'],
+     a:1, ok:'Ακριβώς.', no:'Ξαναδές τις δύο καμπύλες.',
+     why:'Η καμπύλη του αλατιού είναι σχεδόν επίπεδη (36 → 38 g). Της ζάχαρης ανεβαίνει απότομα (204 → 362 g). Και για τα αέρια ισχύει το αντίθετο: διαλύονται λιγότερο στο ζεστό νερό — γι\' αυτό ξεθυμαίνει η ζεστή σόδα.'},
+    {q:'Τι κάνει το ανακάτεμα όταν διαλύεις ζάχαρη;',
+     hint:'Σκέψου τον κύβο ζάχαρης.',
+     opts:['Διαλύει περισσότερη ζάχαρη','Διαλύει τη ζάχαρη πιο γρήγορα','Ζεσταίνει το νερό','Τίποτα'],
+     a:1, ok:'Σωστά.', no:'Πόσο ή πόσο γρήγορα;',
+     why:'Το ανακάτεμα και η σκόνη αντί για κύβο αλλάζουν το πόσο γρήγορα διαλύεται η ζάχαρη. Το πόση ζάχαρη χωράει το αποφασίζουν μόνο η ουσία και η θερμοκρασία.'},
+    {q:'Ένα διάλυμα έχει κόκκους στον πάτο που δεν διαλύονται, όσο κι αν ανακατεύεις. Πώς λέγεται;',
+     hint:'Χωράει άλλη ουσία ή όχι;',
+     opts:['Ακόρεστο','Κορεσμένο','Αραιό','Εναιώρημα'],
+     a:1, ok:'Ναι.', no:'Ξαναδές τις λέξεις.',
+     why:'Κορεσμένο: σε αυτή τη θερμοκρασία δεν χωράει άλλη ουσία. Το υγρό από πάνω είναι διαυγές διάλυμα· οι κόκκοι είναι απλώς το περίσσευμα. Αν το ζεστάνεις, μπορεί να διαλυθούν.'}
+  ];
+  var FINISH=[
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με το εργαστήριο διαλυτότητας και διάβασε τις εξηγήσεις.'],
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με το εργαστήριο διαλυτότητας και διάβασε τις εξηγήσεις.'],
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με το εργαστήριο διαλυτότητας και διάβασε τις εξηγήσεις.'],
+    ['Καλή αρχή.','Οι μισές ιδέες είναι εκεί. Ξαναδές τις εξηγήσεις των υπολοίπων.'],
+    ['Πολύ καλά.','Ένα σου ξέφυγε. Διάβασε την εξήγησή του και θα κάτσει αμέσως.'],
+    ['Πλήρες.','Διατήρηση μάζας, όγκοι, κορεσμός, διαλυτότητα. Την επόμενη εβδομάδα: πώς λέμε με αριθμούς «πόση» ουσία έχει ένα διάλυμα.']
+  ];
+  /* Drawer */
+  var side=document.getElementById('side'),burger=document.getElementById('burger'),scrim=document.getElementById('scrim');
+  function setDrawer(o){side.classList.toggle('open',o);scrim.classList.toggle('on',o);burger.setAttribute('aria-expanded',o?'true':'false');}
+  burger.addEventListener('click',function(){setDrawer(!side.classList.contains('open'));});
+  scrim.addEventListener('click',function(){setDrawer(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+
+  /* Quiz */
+  var answered=0,right=0;
+  var quiz=document.getElementById('quiz');
+  var scoreEl=document.getElementById('score'),scoreBig=document.getElementById('scoreBig'),
+      scoreTitle=document.getElementById('scoreTitle'),scoreText=document.getElementById('scoreText');
+  function build(){
+    quiz.innerHTML=''; answered=0; right=0; scoreEl.classList.remove('show');
+    QS.forEach(function(item,qi){
+      var card=document.createElement('div'); card.className='qcard';
+      var head='<div class="qhead"><span class="qnum">'+(qi+1)+'</span><p class="qtext">'+item.q+'</p></div>';
+      var opts='<div class="opts" role="group" aria-label="Επιλογές ερώτησης '+(qi+1)+'">';
+      item.opts.forEach(function(o,oi){
+        opts+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="mark" aria-hidden="true"></span><span>'+o+'</span></button>';
+      });
+      opts+='</div>';
+      var extra='<button class="hintbtn" data-hint="'+qi+'">Δώσε μου μια βοήθεια</button>'+
+                '<p class="hinttext" id="hint'+qi+'">'+item.hint+'</p>'+
+                '<div class="verdict" id="v'+qi+'"><p class="vt"></p><p class="why">'+item.why+'</p></div>';
+      card.innerHTML=head+opts+extra;
+      quiz.appendChild(card);
+    });
+  }
+  quiz.addEventListener('click',function(e){
+    var hb=e.target.closest('.hintbtn');
+    if(hb){document.getElementById('hint'+hb.dataset.hint).classList.add('show'); hb.remove(); return;}
+    var btn=e.target.closest('.opt');
+    if(!btn||btn.disabled) return;
+    var qi=+btn.dataset.q, oi=+btn.dataset.o, item=QS[qi], card=btn.closest('.qcard');
+    card.querySelectorAll('.opt').forEach(function(b){b.disabled=true;b.classList.add('dim');});
+    var ok=card.querySelector('.opt[data-o="'+item.a+'"]');
+    ok.classList.remove('dim'); ok.classList.add('correct'); ok.querySelector('.mark').textContent='✓';
+    var v=document.getElementById('v'+qi);
+    if(oi===item.a){right++; v.classList.add('ok'); v.querySelector('.vt').textContent=item.ok;}
+    else{btn.classList.remove('dim'); btn.classList.add('incorrect'); btn.querySelector('.mark').textContent='✕';
+         v.classList.add('no'); v.querySelector('.vt').textContent=item.no;}
+    v.classList.add('show');
+    answered++; if(answered===QS.length) finish();
+  });
+  function finish(){
+    scoreBig.textContent=right+' / '+QS.length;
+    var m=FINISH[Math.min(right,5)]||FINISH[0];
+    scoreTitle.textContent=m[0]; scoreText.textContent=m[1];
+    scoreEl.classList.add('show'); scoreEl.scrollIntoView({block:'nearest'});
+  }
+  document.getElementById('quizReset').addEventListener('click',function(){build();document.getElementById('kouiz').scrollIntoView();});
+
+  function doPrint(){window.print();}
+  document.getElementById('printBtn').addEventListener('click',doPrint);
+  document.getElementById('printBtn2').addEventListener('click',doPrint);
+  document.getElementById('clearAll').addEventListener('click',function(){
+    if(!confirm('Να σβηστούν όλα όσα έγραψες σε αυτό το φύλλο;')) return;
+    document.querySelectorAll('main input[type="text"], main textarea').forEach(function(f){f.value='';});
+    document.querySelectorAll('main input[type="text"]').forEach(function(f){f.dispatchEvent(new Event('input',{bubbles:true}));});
+  });
+  build();
+
+})();
+</script>
+</body>
+</html>

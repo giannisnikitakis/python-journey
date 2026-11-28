@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εβδομάδα 7 · Πώς λέμε «πόσο» με ακρίβεια; — Μαθήματα Χημείας Β΄ Γυμνασίου</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16211f;
+  --ink-soft:#4a5a56;
+  --ink-faint:#7c8d88;
+  --ground:#f1f4f0;
+  --sheet:#ffffff;
+  --rule:#d5ded7;
+  --rule-strong:#b6c3ba;
+
+  /* Semantic colour: each has one job */
+  --green:#0f5d52;        /* structure, teaching, the course itself */
+  --green-wash:#e7f0ec;
+  --amber:#a8571f;        /* safety only */
+  --amber-wash:#f8efe4;
+  --indigo:#31456b;       /* digital tools only */
+  --indigo-wash:#e8ecf4;
+
+  --serif:'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --nav-h:60px;
+  --side-w:288px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important; transition:none!important}
+}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─────────────── Navbar ─────────────── */
+.nav{
+  position:fixed; inset:0 0 auto 0; height:var(--nav-h); z-index:50;
+  display:flex; align-items:center; gap:16px;
+  padding:0 20px;
+  background:var(--green);
+  color:#eaf2ef;
+  border-bottom:1px solid #0a463e;
+}
+.nav-title{
+  font-family:var(--serif); font-weight:700; font-size:1.06rem;
+  letter-spacing:.005em; margin:0; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.nav-title span{display:block; font-family:var(--sans); font-weight:400; font-size:.7rem; color:#9dc4b9; line-height:1.2; margin-top:1px}
+.nav-title a{color:inherit; text-decoration:none}
+.nav-title a:hover{text-decoration:underline; text-underline-offset:3px}
+.burger{
+  display:none; background:none; border:1px solid rgba(255,255,255,.28);
+  color:inherit; border-radius:5px; width:36px; height:34px; cursor:pointer;
+  font-size:1.05rem; line-height:1; flex:0 0 auto;
+}
+.nav-spacer{flex:1}
+
+/* Lesson timer — the one interactive moment */
+.timer{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--sans); flex:0 0 auto;
+}
+.timer-read{
+  min-width:132px; text-align:right; line-height:1.15;
+}
+.timer-clock{font-size:1.02rem; font-weight:600; font-variant-numeric:tabular-nums; display:block}
+.timer-seg{font-size:.68rem; color:#9dc4b9; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:210px}
+.timer-btn{
+  font-family:var(--sans); font-size:.78rem; font-weight:500;
+  background:#eaf2ef; color:var(--green); border:0; border-radius:5px;
+  padding:8px 13px; cursor:pointer; text-decoration:none; display:inline-block;
+}
+.timer-btn:hover{background:#fff}
+.timer-btn.reset{background:transparent; color:#9dc4b9; border:1px solid rgba(255,255,255,.25)}
+.timer-btn.reset:hover{color:#eaf2ef}
+:focus-visible{outline:2.5px solid #f0b27a; outline-offset:2px}
+
+/* ─────────────── Sidebar ─────────────── */
+.side{
+  position:fixed; top:var(--nav-h); bottom:0; left:0; width:var(--side-w); z-index:40;
+  overflow-y:auto; background:var(--sheet); border-right:1px solid var(--rule);
+  font-family:var(--sans); padding:20px 0 48px;
+}
+.side h2{
+  font-family:var(--sans); font-size:.72rem; font-weight:600; color:var(--ink-faint);
+  margin:22px 20px 8px; padding-top:14px; border-top:1px solid var(--rule);
+  letter-spacing:.02em;
+}
+.side h2:first-child{border-top:0; padding-top:0; margin-top:4px}
+.side ol{list-style:none; margin:0; padding:0}
+.side a{
+  display:grid; grid-template-columns:30px 1fr; align-items:baseline; gap:4px;
+  padding:6px 20px 6px 16px; text-decoration:none;
+  color:var(--ink-soft); font-size:.83rem; line-height:1.35;
+  border-left:3px solid transparent;
+}
+.side a:hover{background:var(--green-wash); color:var(--ink)}
+.side .num{font-variant-numeric:tabular-nums; font-size:.74rem; color:var(--ink-faint)}
+.side a[aria-current="page"]{
+  border-left-color:var(--green); background:var(--green-wash);
+  color:var(--green); font-weight:600;
+}
+.side a[aria-current="page"] .num{color:var(--green)}
+.side a.pending{color:#9aa8a3}
+.side a.pending .ttl::after{
+  content:''; display:inline-block; width:5px; height:5px; margin-left:7px;
+  border:1px solid #c2cec8; border-radius:50%; vertical-align:.12em;
+}
+.side-note{
+  font-size:.72rem; color:var(--ink-faint); line-height:1.5;
+  margin:20px 20px 0; padding-top:14px; border-top:1px solid var(--rule);
+}
+
+/* ─────────────── Main ─────────────── */
+.wrap{margin-left:var(--side-w); padding-top:var(--nav-h)}
+main{
+  max-width:830px; margin:0 auto; padding:0 32px 120px;
+}
+
+/* Hero */
+.hero{padding:52px 0 34px; border-bottom:1px solid var(--rule)}
+.hero-week{
+  font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green);
+  margin:0 0 10px;
+}
+.hero h1{
+  font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.6vw,2.9rem);
+  line-height:1.14; margin:0 0 18px; letter-spacing:-.012em; max-width:16ch;
+}
+.hero-lede{
+  font-size:1.12rem; color:var(--ink-soft); max-width:60ch; margin:0 0 26px;
+}
+.hero-lede em{color:var(--ink); font-style:italic}
+.facts{
+  display:flex; flex-wrap:wrap; gap:0; font-family:var(--sans); font-size:.79rem;
+  border:1px solid var(--rule); border-radius:7px; overflow:hidden; background:var(--sheet);
+}
+.fact{padding:11px 16px; border-right:1px solid var(--rule); flex:1 1 auto}
+.fact:last-child{border-right:0}
+.fact dt{color:var(--ink-faint); font-size:.71rem; margin-bottom:2px}
+.fact dd{margin:0; font-weight:500; color:var(--ink)}
+
+/* Vial figure */
+figure.vials{
+  margin:34px 0 0; padding:26px 22px 20px; background:var(--sheet);
+  border:1px solid var(--rule); border-radius:8px;
+}
+figure.vials svg{display:block; width:100%; height:auto; max-width:640px; margin:0 auto}
+figure.vials figcaption{
+  font-family:var(--sans); font-size:.79rem; color:var(--ink-soft);
+  margin-top:16px; text-align:center; line-height:1.55; max-width:56ch;
+  margin-left:auto; margin-right:auto;
+}
+figure.vials figcaption b{color:var(--amber); font-weight:600}
+
+/* Sections */
+section{padding-top:46px}
+h2.sec{
+  font-family:var(--serif); font-weight:700; font-size:1.62rem; line-height:1.2;
+  margin:0 0 6px; letter-spacing:-.008em;
+}
+.sec-sub{font-family:var(--sans); font-size:.79rem; color:var(--ink-faint); margin:0 0 22px}
+h3{font-family:var(--serif); font-weight:700; font-size:1.2rem; margin:30px 0 8px}
+h4{font-family:var(--sans); font-weight:600; font-size:.92rem; margin:22px 0 6px; color:var(--ink)}
+p{margin:0 0 14px; max-width:68ch}
+a.link{color:var(--indigo); text-underline-offset:3px; text-decoration-thickness:1px}
+a.link:hover{background:var(--indigo-wash)}
+ul,ol.body{max-width:66ch; padding-left:22px; margin:0 0 16px}
+li{margin-bottom:7px}
+
+/* Tables */
+table{
+  width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.83rem;
+  background:var(--sheet); border:1px solid var(--rule); border-radius:8px;
+  overflow:hidden; margin:16px 0 22px;
+}
+th,td{padding:9px 13px; text-align:right; border-bottom:1px solid var(--rule); vertical-align:top}
+th{background:var(--green-wash); color:var(--green); font-weight:600; font-size:.76rem}
+tbody tr:last-child td{border-bottom:0}
+td.n{width:38px; color:var(--ink-faint); font-variant-numeric:tabular-nums}
+tr.white-set td{background:#fbfbf7}
+tr.white-set td.n{color:var(--amber); font-weight:600}
+
+/* The 60-minute rail */
+.rail{margin:22px 0 8px; border-left:2px solid var(--rule-strong); padding-left:0}
+.tick{
+  position:relative; display:grid; grid-template-columns:74px 1fr; gap:16px;
+  padding:13px 14px 13px 18px; border-radius:0 7px 7px 0;
+}
+.tick::before{
+  content:''; position:absolute; left:-2px; top:0; bottom:0; width:2px; background:transparent;
+}
+.tick[data-active="true"]{background:var(--green-wash)}
+.tick[data-active="true"]::before{background:var(--green)}
+.tick .t{
+  font-family:var(--sans); font-size:.78rem; font-weight:600; font-variant-numeric:tabular-nums;
+  color:var(--ink-faint); padding-top:2px;
+}
+.tick[data-active="true"] .t{color:var(--green)}
+.tick .lab{font-family:var(--sans); font-size:.9rem; font-weight:500}
+.tick .lab small{display:block; font-weight:400; font-size:.79rem; color:var(--ink-soft); margin-top:2px; line-height:1.45}
+
+/* Callouts */
+.box{
+  border:1px solid var(--rule); border-left-width:4px; border-radius:0 8px 8px 0;
+  background:var(--sheet); padding:16px 20px; margin:20px 0;
+}
+.box p:last-child{margin-bottom:0}
+.box .bt{font-family:var(--sans); font-size:.78rem; font-weight:600; margin:0 0 6px}
+.box.safety{border-left-color:var(--amber); background:var(--amber-wash)}
+.box.safety .bt{color:var(--amber)}
+.box.digital{border-left-color:var(--indigo); background:var(--indigo-wash)}
+.box.digital .bt{color:var(--indigo)}
+.box.key{border-left-color:var(--green); background:var(--green-wash)}
+.box.key .bt{color:var(--green)}
+
+/* Spoken questions */
+.ask{
+  margin:16px 0; padding:0; list-style:none; max-width:66ch;
+  border-top:1px solid var(--rule);
+}
+.ask li{
+  margin:0; padding:12px 4px 12px 34px; border-bottom:1px solid var(--rule);
+  position:relative; font-style:italic; font-size:1.02rem; line-height:1.55;
+}
+.ask li::before{
+  content:'?'; position:absolute; left:6px; top:12px;
+  font-family:var(--sans); font-style:normal; font-weight:600; font-size:.86rem;
+  color:var(--green);
+}
+
+/* Dialogue */
+.dialogue{margin:18px 0; max-width:60ch}
+.dialogue p{margin:0 0 4px; padding-left:18px; border-left:2px solid var(--rule)}
+.dialogue p.you{font-weight:500}
+.dialogue p.him{color:var(--ink-soft); font-style:italic}
+
+/* Quiz */
+.quiz{margin:18px 0}
+details.q{
+  background:var(--sheet); border:1px solid var(--rule); border-radius:8px;
+  margin-bottom:9px; overflow:hidden;
+}
+details.q[open]{border-color:var(--rule-strong)}
+details.q summary{
+  cursor:pointer; padding:14px 18px; font-size:1rem; font-weight:500;
+  list-style:none; display:flex; gap:12px; align-items:baseline;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{
+  content:'+'; margin-left:auto; font-family:var(--sans); color:var(--ink-faint);
+  font-size:1.05rem; line-height:1;
+}
+details.q[open] summary::after{content:'–'}
+details.q summary .qn{
+  font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green);
+  flex:0 0 auto; padding-top:3px;
+}
+.q-body{padding:0 18px 16px 48px; border-top:1px solid var(--rule); padding-top:14px}
+.q-body .opt{font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); margin:0 0 4px}
+.q-body .opt.right{color:var(--green); font-weight:600}
+.q-body .why{font-size:.97rem; color:var(--ink-soft); margin:12px 0 0; max-width:62ch}
+
+/* Footer nav */
+.foot{
+  margin-top:64px; padding-top:22px; border-top:1px solid var(--rule);
+  font-family:var(--sans); font-size:.82rem; color:var(--ink-faint);
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.foot a{color:var(--green); text-decoration:none; font-weight:500}
+.foot a:hover{text-decoration:underline}
+
+/* Scrim for mobile drawer */
+.scrim{
+  position:fixed; inset:var(--nav-h) 0 0 0; background:rgba(22,33,31,.42);
+  z-index:35; display:none;
+}
+.scrim.on{display:block}
+
+@media (max-width:1040px){
+  .burger{display:block}
+  .side{transform:translateX(-100%); transition:transform .22s ease; box-shadow:0 0 40px rgba(0,0,0,.14)}
+  .side.open{transform:translateX(0)}
+  .wrap{margin-left:0}
+  main{padding:0 22px 90px}
+  .timer-read{min-width:auto}
+  .timer-seg{display:none}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .nav{gap:10px; padding:0 12px}
+  .nav-title{font-size:.94rem}
+  .nav-title span{display:none}
+  .timer-btn{padding:7px 10px; font-size:.74rem}
+  .tick{grid-template-columns:56px 1fr; gap:10px; padding-left:12px}
+  table{font-size:.78rem}
+  th,td{padding:7px 9px}
+}
+
+@media print{
+  .nav,.side,.scrim,.timer{display:none!important}
+  .wrap{margin:0; padding:0}
+  main{max-width:none; padding:0}
+  body{background:#fff; font-size:11pt}
+  section{page-break-inside:auto; padding-top:22px}
+  h2.sec{page-break-after:avoid}
+  .box,figure.vials,table,.tick{page-break-inside:avoid}
+  details.q{page-break-inside:avoid}
+  details.q .q-body{display:block!important}
+  a.link::after{content:' (' attr(href) ')'; font-size:8pt; color:#555; word-break:break-all}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <button class="burger" id="burger" aria-label="Άνοιγμα καταλόγου μαθημάτων" aria-expanded="false">☰</button>
+  <h1 class="nav-title"><a href="ximeia.html" title="Όλα τα μαθήματα">Μαθήματα Χημείας Β΄ Γυμνασίου</a><span>Εμπλουτισμένο πρόγραμμα 30 εβδομάδων</span></h1>
+  <div class="nav-spacer"></div>
+  <a class="timer-btn reset" id="studentLink" href="mathima-07-mathitis.html">Φύλλο μαθητή</a>
+  <div class="timer">
+    <div class="timer-read">
+      <span class="timer-clock" id="clock">00:00</span>
+      <span class="timer-seg" id="segname">Το μάθημα δεν έχει ξεκινήσει</span>
+    </div>
+    <button class="timer-btn" id="toggle">Έναρξη</button>
+    <button class="timer-btn reset" id="reset">Μηδενισμός</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<nav class="side" id="side" aria-label="Κατάλογος μαθημάτων">
+  <h2>Ενότητα 1 · Εισαγωγή στη Χημεία</h2>
+  <ol>
+    <li><a href="mathima-01.html"><span class="num">01</span><span class="ttl">Τι είναι η Χημεία &amp; το εργαστήριο</span></a></li>
+    <li><a href="mathima-02.html"><span class="num">02</span><span class="ttl">Καταστάσεις των υλικών</span></a></li>
+    <li><a href="mathima-03.html"><span class="num">03</span><span class="ttl">Φυσικές ιδιότητες — πυκνότητα</span></a></li>
+  </ol>
+
+  <h2>Ενότητα 2 · Από το νερό στο άτομο</h2>
+  <ol>
+    <li><a href="mathima-04.html"><span class="num">04</span><span class="ttl">Το νερό στη ζωή μας</span></a></li>
+    <li><a href="mathima-05.html"><span class="num">05</span><span class="ttl">Το νερό ως διαλύτης — Μείγματα</span></a></li>
+    <li><a href="mathima-06.html"><span class="num">06</span><span class="ttl">Διαλύματα — η διάλυση</span></a></li>
+    <li><a href="mathima-07.html" aria-current="page"><span class="num">07</span><span class="ttl">Περιεκτικότητα % w/w</span></a></li>
+    <li><a href="mathima-08.html" class="pending"><span class="num">08</span><span class="ttl">Περιεκτικότητα % w/v</span></a></li>
+    <li><a href="mathima-09.html" class="pending"><span class="num">09</span><span class="ttl">% v/v και αραίωση</span></a></li>
+    <li><a href="mathima-10.html" class="pending"><span class="num">10</span><span class="ttl">Ρύπανση του νερού</span></a></li>
+    <li><a href="mathima-11.html" class="pending"><span class="num">11</span><span class="ttl">Διαχωρισμός μειγμάτων Ι</span></a></li>
+    <li><a href="mathima-12.html" class="pending"><span class="num">12</span><span class="ttl">Διαχωρισμός μειγμάτων ΙΙ</span></a></li>
+    <li><a href="mathima-13.html" class="pending"><span class="num">13</span><span class="ttl">Εμπέδωση &amp; έρευνα νερού</span></a></li>
+    <li><a href="mathima-14.html" class="pending"><span class="num">14</span><span class="ttl">Ηλεκτρόλυση του νερού</span></a></li>
+    <li><a href="mathima-15.html" class="pending"><span class="num">15</span><span class="ttl">Φυσικές σταθερές των ουσιών</span></a></li>
+    <li><a href="mathima-16.html" class="pending"><span class="num">16</span><span class="ttl">Χημική αντίδραση</span></a></li>
+    <li><a href="mathima-17.html" class="pending"><span class="num">17</span><span class="ttl">Άτομα &amp; μόρια</span></a></li>
+    <li><a href="mathima-18.html" class="pending"><span class="num">18</span><span class="ttl">Υποατομικά σωματίδια — ιόντα</span></a></li>
+    <li><a href="mathima-19.html" class="pending"><span class="num">19</span><span class="ttl">Σύμβολα &amp; Περιοδικός Πίνακας</span></a></li>
+    <li><a href="mathima-20.html" class="pending"><span class="num">20</span><span class="ttl">Χημική εξίσωση — διατήρηση μάζας</span></a></li>
+    <li><a href="mathima-21.html" class="pending"><span class="num">21</span><span class="ttl">Εμπέδωση &amp; project ατόμου</span></a></li>
+  </ol>
+
+  <h2>Ενότητα 3 · Ατμοσφαιρικός αέρας</h2>
+  <ol>
+    <li><a href="mathima-22.html" class="pending"><span class="num">22</span><span class="ttl">Σύσταση του ατμοσφαιρικού αέρα</span></a></li>
+    <li><a href="mathima-23.html" class="pending"><span class="num">23</span><span class="ttl">Οξυγόνο</span></a></li>
+    <li><a href="mathima-24.html" class="pending"><span class="num">24</span><span class="ttl">Διοξείδιο του άνθρακα</span></a></li>
+    <li><a href="mathima-25.html" class="pending"><span class="num">25</span><span class="ttl">Ρύπανση του αέρα — αιθαλομίχλη</span></a></li>
+    <li><a href="mathima-26.html" class="pending"><span class="num">26</span><span class="ttl">Project ποιότητας αέρα</span></a></li>
+  </ol>
+
+  <h2>Ενότητα 4 · Έδαφος</h2>
+  <ol>
+    <li><a href="mathima-27.html" class="pending"><span class="num">27</span><span class="ttl">Έδαφος &amp; υπέδαφος</span></a></li>
+    <li><a href="mathima-28.html" class="pending"><span class="num">28</span><span class="ttl">Ρύπανση του εδάφους</span></a></li>
+    <li><a href="mathima-29.html" class="pending"><span class="num">29</span><span class="ttl">Project εδάφους &amp; ολοκλήρωση</span></a></li>
+  </ol>
+
+  <h2>Κλείσιμο</h2>
+  <ol>
+    <li><a href="mathima-30.html" class="pending"><span class="num">30</span><span class="ttl">Τελική σύνθεση &amp; portfolio</span></a></li>
+  </ol>
+
+  <p class="side-note">Ο κύκλος δίπλα σε ένα μάθημα σημαίνει ότι η σελίδα του δεν έχει γραφτεί ακόμη.</p>
+</nav>
+
+<div class="wrap">
+<main>
+
+  <div class="hero">
+    <p class="hero-week">Εβδομάδα 7 · Ενότητα 2.3.1 · 60 λεπτά</p>
+    <h1>Πώς λέμε «πόσο» με ακρίβεια;</h1>
+    <p class="hero-lede">«Λίγο αλάτι», «πολλή ζάχαρη», «αραιό», «πυκνό» — λέξεις που δεν σημαίνουν το ίδιο για δύο ανθρώπους. Σήμερα ο μαθητής μαθαίνει τη γλώσσα που χρησιμοποιούν οι ετικέτες, οι συνταγές του φαρμακείου και τα εργαστήρια: <em>% w/w</em>. Φτιάχνει πέντε ζαχαρόνερα με ακρίβεια, μετράει την πυκνότητά τους, χαράζει μια καμπύλη — και με αυτήν βρίσκει πόση ζάχαρη έχει ένα αναψυκτικό χωρίς να διαβάσει την ετικέτα.</p>
+
+    <dl class="facts">
+      <div class="fact"><dt>Ερώτημα-οδηγός</dt><dd>Πώς λέμε «πόσο» με ακρίβεια;</dd></div>
+      <div class="fact"><dt>Παρανόηση-στόχος</dt><dd>«10% σημαίνει 10 g σε 100 g νερό» (αντί για 100 g διαλύματος)</dd></div>
+      <div class="fact"><dt>Ψηφιακό</dt><dd>Ο παρασκευαστής μέσα στη σελίδα · καμπύλη βαθμονόμησης · Τετράδιο Colab</dd></div>
+    </dl>
+
+    <figure class="vials">
+      <svg viewBox="0 0 560 170" role="img" aria-label="Ένα διάλυμα 10% w/w: 10 g ζάχαρη και 90 g νερό κάνουν 100 g διαλύματος">
+        <g font-family="'IBM Plex Sans',sans-serif" font-size="12" text-anchor="middle">
+          <g transform="translate(40,20)"><path d="M10 110 L45 70 L80 110 Z" fill="#f4efe3" stroke="#b6c3ba"/><text x="45" y="134" fill="#0f5d52" font-weight="600">10 g ζάχαρη</text></g>
+          <text x="160" y="105" font-size="26" fill="#0f5d52">+</text>
+          <g transform="translate(190,20)"><rect x="10" y="40" width="80" height="70" rx="5" fill="#cfe5ee" stroke="#b6c3ba"/><text x="50" y="134" fill="#0f5d52" font-weight="600">90 g νερό</text></g>
+          <text x="320" y="105" font-size="26" fill="#0f5d52">=</text>
+          <g transform="translate(350,20)"><rect x="10" y="30" width="100" height="80" rx="5" fill="#dfeef0" stroke="#b6c3ba"/><text x="60" y="76" fill="#16211f" font-size="14" font-weight="600">10% w/w</text><text x="60" y="134" fill="#0f5d52" font-weight="600">100 g διαλύματος</text></g>
+        </g>
+      </svg>
+      <figcaption>Το 10% αφορά τη μάζα του <b>διαλύματος</b>, όχι του νερού. Το φύλλο μαθητή αφήνει το «90 g» κενό για να το βρει.</figcaption>
+    </figure>
+  </div>
+
+  <section id="prep">
+    <h2 class="sec">Πριν το μάθημα</h2>
+    <p class="sec-sub">Προετοιμασία δέκα λεπτών</p>
+    <table>
+      <thead><tr><th>Τι</th><th>Γιατί</th></tr></thead>
+      <tbody>
+        <tr><td>Ζυγαριά — εδώ ο <strong>ζυγός 0,01 g του φαρμακείου</strong> κάνει πραγματική διαφορά</td><td>Οι διαφορές πυκνότητας είναι μικρές (1,00 έως 1,08)· με ζυγαριά του 1 g χρειάζεται μεγάλος όγκος</td></tr>
+        <tr><td>Πέντε ποτήρια με ετικέτα 0%, 5%, 10%, 15%, 20%· ζάχαρη, νερό</td><td>Τα πρότυπα διαλύματα, 100 g το καθένα</td></tr>
+        <tr><td>Σύριγγα 20 mL (ή ογκομετρικός κύλινδρος 100 mL αν η ζυγαριά είναι του 1 g)</td><td>Για την πυκνότητα, όπως στην Εβδομάδα 3</td></tr>
+        <tr><td>Ένα αναψυκτικό τύπου cola (όχι zero), ανοιγμένο από το πρωί και ανακατεμένο να φύγει το αέριο</td><td>Το «άγνωστο» δείγμα. Οι φυσαλίδες χαλάνε τη μέτρηση όγκου.</td></tr>
+        <tr><td>Συσκευασίες με περιεκτικότητα στην ετικέτα: σοκολάτα 70% κακάο, γάλα 3,5% λιπαρά, μια κρέμα υδροκορτιζόνης 1%, ένα αντισηπτικό</td><td>Το % w/w στον πραγματικό κόσμο</td></tr>
+      </tbody>
+    </table>
+    <p>Αν ο χρόνος πιέζει, ετοίμασε από πριν τα πέντε διαλύματα και κράτα για το μάθημα μόνο το 10% — να το φτιάξει ο ίδιος από το μηδέν.</p>
+
+    <div class="box safety">
+      <p class="bt">Ασφάλεια</p>
+      <p>Ζάχαρη και νερό είναι ακίνδυνα, αλλά <strong>τίποτα δεν δοκιμάζεται</strong> — τα ποτήρια και οι σύριγγες είναι «εργαστηριακά». Η κρέμα και το αντισηπτικό μένουν κλειστά· τα θέλουμε μόνο για τις ετικέτες. Ό,τι κολλάει σκουπίζεται με βρεγμένο πανί.</p>
+    </div>
+
+    <h3>Τι αλλάζει σε σχέση με το βιβλίο</h3>
+    <p>Το σχολικό 2.3.1 ορίζει την περιεκτικότητα % w/w και δίνει ασκήσεις υπολογισμού. Εδώ ο ορισμός αποκτά δύο χρήσεις. Η μία είναι η <em>παρασκευή</em>: πώς φτιάχνεις ακριβώς ό,τι γράφει μια συνταγή — η δουλειά του φαρμακοποιού. Η άλλη είναι η <em>ανάλυση</em>: πώς βρίσκεις την περιεκτικότητα ενός άγνωστου δείγματος, με μια καμπύλη βαθμονόμησης. Αυτή είναι η βασική ιδέα της αναλυτικής χημείας. Οι οινοποιοί και οι χυμοποιοί κάνουν ακριβώς αυτό για να μετρήσουν τη ζάχαρη (βαθμοί Brix).</p>
+  </section>
+
+  <section id="roi">
+    <h2 class="sec">Η ροή των 60 λεπτών</h2>
+    <p class="sec-sub">Πάτα «Έναρξη» πάνω δεξιά και το τρέχον τμήμα θα φωτίζεται μόνο του</p>
+    <div class="rail" id="rail">
+      <div class="tick" data-from="0" data-to="5"><span class="t">0΄ – 5΄</span><span class="lab">Ανάκληση<small>Διαλυτότητα, κορεσμός, οι κρύσταλλοι στυπτηρίας</small></span></div>
+      <div class="tick" data-from="5" data-to="12"><span class="t">5΄ – 12΄</span><span class="lab">«Λίγο» και «πολύ»<small>Οι ετικέτες · ο ορισμός</small></span></div>
+      <div class="tick" data-from="12" data-to="20"><span class="t">12΄ – 20΄</span><span class="lab">Ο παρασκευαστής<small>Προσομοίωση: φτιάξε ακριβώς ό,τι ζητάει η συνταγή</small></span></div>
+      <div class="tick" data-from="20" data-to="40"><span class="t">20΄ – 40΄</span><span class="lab">Πέντε ζαχαρόνερα<small>Παρασκευή και μέτρηση πυκνότητας</small></span></div>
+      <div class="tick" data-from="40" data-to="50"><span class="t">40΄ – 50΄</span><span class="lab">Το άγνωστο δείγμα<small>Η καμπύλη βρίσκει τη ζάχαρη του αναψυκτικού</small></span></div>
+      <div class="tick" data-from="50" data-to="55"><span class="t">50΄ – 55΄</span><span class="lab">Στο φαρμακείο<small>Αλοιφές και κρέμες σε % w/w</small></span></div>
+      <div class="tick" data-from="55" data-to="60"><span class="t">55΄ – 60΄</span><span class="lab">Exit ticket<small>Πέντε ερωτήσεις</small></span></div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2 class="sec">Ανάκληση και «λίγο» / «πολύ»</h2>
+    <p class="sec-sub">0΄ – 12΄</p>
+    <ul class="ask">
+      <li>Βγήκαν κρύσταλλοι στυπτηρίας; Γιατί σχηματίζονται καθώς κρυώνει το διάλυμα;</li>
+      <li>Ποια ουσία είχε την πιο απότομη καμπύλη διαλυτότητας;</li>
+    </ul>
+    <p>Μετά: «Πόση ζάχαρη έχει ένα ζαχαρόνερο;» Θα πει «λίγη» ή «αρκετή». «Αν σου έλεγα να φτιάξεις ένα ζαχαρόνερο σαν το δικό μου, πώς θα ήξερες πόση να βάλεις;» Η απάντηση είναι ένας αριθμός που λέει πόση ουσία σε πόσο διάλυμα.</p>
+    <p>Οι συσκευασίες στο τραπέζι: σοκολάτα 70% κακάο, γάλα 3,5% λιπαρά, κρέμα υδροκορτιζόνης 1%. Τι σημαίνει το καθένα; Η σοκολάτα: σε 100 g σοκολάτας, 70 g προέρχονται από το κακάο.</p>
+    <div class="box key">
+      <p class="bt">Ο ορισμός, ακριβώς έτσι</p>
+      <p>«<strong>Περιεκτικότητα % w/w</strong> (weight/weight, βάρος σε βάρος): πόσα γραμμάρια διαλυμένης ουσίας υπάρχουν σε <strong>100 γραμμάρια διαλύματος</strong>. Όχι σε 100 g νερού — σε 100 g από το τελικό μείγμα. Ένα ζαχαρόνερο 10% w/w έχει 10 g ζάχαρη και 90 g νερό.»</p>
+    </div>
+    <p>Η παγίδα: σχεδόν όλοι, την πρώτη φορά, βάζουν 10 g ζάχαρη σε 100 g νερό. Αυτό δίνει 110 g διαλύματος με 10 g ζάχαρη: 10/110 ≈ 9,1%. Κοντά, αλλά όχι σωστό, και η διαφορά μεγαλώνει όσο μεγαλώνει το ποσοστό (20 g σε 100 g νερό → 16,7%, όχι 20%).</p>
+  </section>
+
+  <section id="s2">
+    <h2 class="sec">Ο παρασκευαστής</h2>
+    <p class="sec-sub">12΄ – 20΄</p>
+    <div class="box digital">
+      <p class="bt">Η προσομοίωση στο φύλλο</p>
+      <p>Δύο ρυθμιστές, γραμμάρια ουσίας και γραμμάρια νερού. Το ποτήρι δείχνει τη συνολική μάζα και την % w/w. Ένα πλέγμα 10 × 10 δείχνει «τα 100 g» με τα τετράγωνα της ουσίας χρωματισμένα. Το κουμπί <em>Νέα συνταγή</em> δίνει τυχαίο στόχο, π.χ. «250 g διαλύματος 4% w/w», και το <em>Έλεγχος</em> λέει αν πέτυχε.</p>
+    </div>
+    <p>Τρεις-τέσσερις συνταγές. Ο στόχος είναι να βρει μόνος του τη διαδικασία: <em>πρώτα η ουσία</em> (συνολική μάζα × ποσοστό ÷ 100), <em>μετά το νερό</em> (συνολική μάζα − ουσία). Αν μαντεύει με τους ρυθμιστές, ρώτα: «Μπορείς να το βρεις με το μολύβι πριν αγγίξεις τον ρυθμιστή;»</p>
+  </section>
+
+  <section id="s3">
+    <h2 class="sec">Πέντε ζαχαρόνερα</h2>
+    <p class="sec-sub">20΄ – 40΄ · η καρδιά του μαθήματος</p>
+    <p>Υπολογίζει στο φύλλο πόση ζάχαρη και πόσο νερό χρειάζεται για 100 g καθενός από τα 0%, 5%, 10%, 15%, 20%. Ζυγίζει: ποτήρι στη ζυγαριά, tare, ζάχαρη μέχρι τον αριθμό, και μετά νερό μέχρι τα 100 g <em>συνολικά</em>. Ανακατεύει μέχρι να διαλυθεί όλη.</p>
+    <p>Μετά, η πυκνότητα κάθε διαλύματος όπως στην Εβδομάδα 3: 20 mL με τη σύριγγα σε μηδενισμένο ποτηράκι, ζύγισμα. Ο πίνακας του φύλλου υπολογίζει την πυκνότητα και τη ζωγραφίζει σε γραφική: % w/w στον οριζόντιο άξονα, πυκνότητα στον κατακόρυφο.</p>
+    <p>Τι πρέπει να βγει (πραγματικές τιμές σακχαρόζης, 20 °C):</p>
+    <table>
+      <thead><tr><th>% w/w</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th></tr></thead>
+      <tbody><tr><td>Πυκνότητα (g/mL)</td><td>0,998</td><td>1,018</td><td>1,038</td><td>1,059</td><td>1,081</td></tr></tbody>
+    </table>
+    <p>Με ζυγό 0,01 g, τα σημεία θα πέσουν σχεδόν σε ευθεία γραμμή. Με ζυγαριά του 1 g σε 20 mL, όλα θα δείξουν 20 ή 21 g — γι' αυτό τότε χρησιμοποιείς 100 mL στον κύλινδρο.</p>
+    <ul class="ask">
+      <li>Τι σχήμα έχουν τα σημεία;</li>
+      <li>Αν σου έδινα ένα ζαχαρόνερο και σου έλεγα ότι η πυκνότητά του είναι 1,050, τι περιεκτικότητα θα μάντευες;</li>
+    </ul>
+    <p>Η δεύτερη ερώτηση <em>είναι</em> η καμπύλη βαθμονόμησης. Ο ίδιος έφτιαξε ένα όργανο μέτρησης.</p>
+  </section>
+
+  <section id="s4">
+    <h2 class="sec">Το άγνωστο δείγμα</h2>
+    <p class="sec-sub">40΄ – 50΄</p>
+    <p>Το αναψυκτικό χωρίς ανθρακικό. Μετράει την πυκνότητά του με τον ίδιο τρόπο και τη γράφει στο πεδίο «άγνωστο». Η σελίδα τραβάει μια οριζόντια γραμμή στην πυκνότητα αυτή, βρίσκει πού κόβει την ευθεία των προτύπων, και κατεβαίνει στον άξονα: εκεί είναι η εκτίμηση της ζάχαρης.</p>
+    <p>Τι περιμένουμε: τα αναψυκτικά τύπου cola έχουν περίπου 10–11 g ζάχαρη ανά 100 mL. Η πυκνότητα θα βγει γύρω στο 1,04, άρα ≈ 10% w/w. Συγκρίνει με την ετικέτα, που γράφει «σάκχαρα ανά 100 mL». Για να μετατρέψει g/100 mL σε % w/w διαιρεί με την πυκνότητα — αλλά για ένα πρώτο «συμφωνεί;» δεν χρειάζεται.</p>
+    <div class="box key">
+      <p class="bt">Γιατί αυτό είναι μεγάλη ιδέα</p>
+      <p>«Δεν μπορείς να δεις τη ζάχαρη μέσα στο αναψυκτικό, και δεν μπορείς να την ξεχωρίσεις εύκολα. Αλλά μπορείς να μετρήσεις κάτι άλλο — την πυκνότητα — που αλλάζει μαζί της. Φτιάχνεις πρότυπα που ξέρεις, βλέπεις πώς αλλάζει, και μετά διαβάζεις το άγνωστο. Έτσι μετράει ο ζαχαρομετρητής του διαβητικού τη γλυκόζη, έτσι μετράνε οι οινοποιοί τη ζάχαρη του μούστου, έτσι δουλεύει σχεδόν κάθε αναλυτικό όργανο του κόσμου.»</p>
+    </div>
+    <p>Αν η πυκνότητα του αναψυκτικού βγει πολύ ψηλή (π.χ. 1,07), το ανθρακικό δεν έφυγε εντελώς ή έχει κι άλλα διαλυμένα συστατικά. Αξίζει μια φράση: «η καμπύλη ισχύει για ζάχαρη και νερό. Το αναψυκτικό έχει και οξέα, χρωστικές, αρώματα — λίγα, αλλά υπάρχουν.»</p>
+  </section>
+
+  <section id="s5">
+    <h2 class="sec">Στο φαρμακείο</h2>
+    <p class="sec-sub">50΄ – 55΄</p>
+    <p>Οι κρέμες και οι αλοιφές γράφουν συχνά «1% w/w» ή «0,1% w/w». Η κρέμα υδροκορτιζόνης 1%: σε κάθε 100 g κρέμας, 1 g υδροκορτιζόνη. Ένα σωληνάριο 15 g περιέχει λοιπόν 0,15 g φαρμάκου.</p>
+    <ul class="ask">
+      <li>Πόσο φάρμακο έχει ένα σωληνάριο 30 g μιας κρέμας 0,1%;</li>
+      <li>Γιατί για τις κρέμες χρησιμοποιούμε % w/w και όχι «g ανά mL»;</li>
+    </ul>
+    <p>(0,03 g. Και: οι κρέμες δεν μετριούνται εύκολα σε όγκο — ζυγίζονται.) Στην επόμενη εβδομάδα: % w/v, ο τρόπος που γράφονται τα υγρά φάρμακα και οι οροί — «πώς φτιάχνει το φαρμακείο ένα διάλυμα».</p>
+  </section>
+
+  <section id="quiz">
+    <h2 class="sec">Exit ticket</h2>
+    <p class="sec-sub">55΄ – 60΄ · πέντε ερωτήσεις, χωρίς βαθμό</p>
+    <div class="quiz">
+      <details class="q">
+        <summary><span class="qn">1</span><span>Ένα διάλυμα 15% w/w ζάχαρης έχει…</span></summary>
+        <div class="q-body"><p class="opt">15 g ζάχαρη σε 100 g νερό</p><p class="opt right">15 g ζάχαρη σε 100 g διαλύματος</p><p class="opt">15 mL ζάχαρη σε 100 mL</p><p class="opt">15 g ζάχαρη σε 85 g διαλύματος</p>
+        <p class="why">Η παγίδα της ημέρας. Το «85 g» είναι το νερό, όχι το διάλυμα.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">2</span><span>Για 200 g διαλύματος 5% w/w αλατιού, πόσο αλάτι;</span></summary>
+        <div class="q-body"><p class="opt">5 g</p><p class="opt right">10 g</p><p class="opt">40 g</p><p class="opt">2,5 g</p>
+        <p class="why">200 × 5 ÷ 100. Το «5 g» είναι για 100 g.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">3</span><span>25 g ζάχαρη σε 75 g νερό. Η περιεκτικότητα;</span></summary>
+        <div class="q-body"><p class="opt">33%</p><p class="opt right">25%</p><p class="opt">75%</p><p class="opt">20%</p>
+        <p class="why">25 ÷ (25 + 75). Το 33% είναι 25 ÷ 75 — διαίρεση με το νερό.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">4</span><span>Πώς βρήκαμε τη ζάχαρη του αναψυκτικού;</span></summary>
+        <div class="q-body"><p class="opt">Εξατμίζοντας το νερό</p><p class="opt">Από την ετικέτα</p><p class="opt right">Από την πυκνότητά του, με καμπύλη από διαλύματα γνωστής περιεκτικότητας</p><p class="opt">Δοκιμάζοντάς το</p>
+        <p class="why">Η εξάτμιση θα δούλευε κι αυτή — αλλά θα έπαιρνε ώρες και θα έκαιγε τη ζάχαρη.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">5</span><span>Σωληνάριο 30 g, κρέμα 1% w/w. Πόσο φάρμακο;</span></summary>
+        <div class="q-body"><p class="opt">1 g</p><p class="opt right">0,3 g</p><p class="opt">3 g</p><p class="opt">30 g</p>
+        <p class="why">30 × 1 ÷ 100.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="lyseis">
+    <h2 class="sec">Λύσεις του τετραδίου</h2>
+    <p class="sec-sub">Για σένα — δεν υπάρχουν στο αρχείο που ανοίγει ο μαθητής</p>
+    <table>
+      <thead><tr><th>Άσκηση</th><th>Απάντηση</th></tr></thead>
+      <tbody>
+        <tr><td>Α1</td><td>12 ÷ 80 × 100 = <strong>15%</strong> · 30 ÷ (30 + 120) × 100 = <strong>20%</strong></td></tr>
+        <tr><td>Α2</td><td>250 g 4%: ουσία 250 × 0,04 = <strong>10 g</strong>, νερό <strong>240 g</strong> · 500 g 0,9% ορός: <strong>4,5 g</strong> αλάτι, <strong>495,5 g</strong> νερό</td></tr>
+        <tr><td>Α3</td><td>10 g σε 100 g νερό → 10 ÷ 110 ≈ <strong>9,1%</strong> · 20 g σε 100 g νερό → 20 ÷ 120 ≈ <strong>16,7%</strong></td></tr>
+        <tr><td>Α4</td><td>Σοκολάτα 100 g, 70% κακάο → <strong>70 g</strong>· κρέμα 30 g 0,1% → <strong>0,03 g</strong></td></tr>
+        <tr><td>Β1</td><td><code>def ti_xreiazetai(synoliki, pososto): ousia = synoliki * pososto / 100; nero = synoliki - ousia; return ousia, nero</code></td></tr>
+        <tr><td>Β2</td><td><code>return (rho - b) / a</code>. Με τα πρότυπα δεδομένα η ευθεία βγαίνει <strong>ρ = 0,00414 · % + 0,9974</strong>· για ρ = 1,040 → <strong>≈ 10,3%</strong>. Πρόκληση: 10,6 g σε 100 mL που ζυγίζουν 104 g → 10,6 ÷ 104 × 100 ≈ <strong>10,2% w/w</strong> — πολύ κοντά.</td></tr>
+        <tr><td>Β3</td><td>Βρόχος συνταγών με <code>random.choice</code>· χρησιμοποιεί τη συνάρτηση της Β1. Δεν έχει μία λύση.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="meta">
+    <h2 class="sec">Μετά το μάθημα</h2>
+    <p class="sec-sub">Εργασία, επεκτάσεις, και τι να προσέξεις</p>
+
+    <h3>Εργασία για το σπίτι — προαιρετική</h3>
+    <p>Κυνήγι ετικετών: πέντε συσκευασίες στο σπίτι που γράφουν περιεκτικότητα (%). Για καθεμία: ποια ουσία, σε ποιο «όλο», και αν είναι % w/w, % w/v ή % vol (για το ποιο είναι ποιο: Εβδομάδες 8–9). Και το τετράδιο Colab.</p>
+    <p>Στο τετράδιο: το πλέγμα 10 × 10 για τρία διαλύματα (5%, 20%, 50%) και η καμπύλη βαθμονόμησης με το σημείο του αναψυκτικού πάνω της.</p>
+
+    <h3>Going further</h3>
+    <p>Το διαθλασίμετρο: ένα μικρό όργανο σαν τηλεσκόπιο που μετράει πόσο «σπάει» το φως μια σταγόνα υγρού. Η διάθλαση αλλάζει με τη ζάχαρη, όπως η πυκνότητα. Οι αμπελουργοί το παίρνουν στο αμπέλι για να αποφασίσουν πότε θα τρυγήσουν. Ίδια ιδέα με σήμερα, άλλη ιδιότητα.</p>
+
+    <h3>Τι να προσέξεις</h3>
+    <ul>
+      <li><strong>Αν τα σημεία δεν είναι σε ευθεία:</strong> το πιο συνηθισμένο είναι αδιάλυτη ζάχαρη στο 20%, ή φυσαλίδες στη σύριγγα. Και ένα σημείο εκτός γραμμής είναι καλή συζήτηση: «Το εμπιστεύεσαι; Τι θα έκανες;» (Ξαναμέτρηση.)</li>
+      <li><strong>Η παγίδα 10 g + 100 g νερό</strong> θα εμφανιστεί σχεδόν σίγουρα στην παρασκευή. Μην την προλάβεις· άσ' τον να το κάνει, και ο πίνακας του φύλλου θα δείξει 9,1%.</li>
+      <li><strong>Η ετικέτα του αναψυκτικού</strong> γράφει g ανά 100 mL, όχι ανά 100 g. Η διαφορά είναι μικρή εδώ (πυκνότητα ≈ 1,04), αλλά υπάρχει — είναι η γέφυρα για την % w/v της επόμενης εβδομάδας.</li>
+    </ul>
+
+    <div class="box key">
+      <p class="bt">Το σημάδι ότι πέτυχε</p>
+      <p>Αν σε ρωτήσει «σε 100 g από τι;» την επόμενη φορά που θα δει ένα ποσοστό σε ετικέτα.</p>
+    </div>
+
+    <div class="foot">
+      <span>Εβδομάδα 7 από 30 · Ενότητα 2.3.1</span>
+      <a href="mathima-08.html">Επόμενο: Περιεκτικότητα % w/v</a>
+    </div>
+  </section>
+
+
+</main>
+</div>
+
+<script>
+(function(){
+  /* ── Vial row ─────────────────────────────────────── */
+  var subs = [
+    {fill:'#e9ece7', label:'1'},   /* γλυκερίνη */
+    {fill:'#fdfdfb', label:'2', white:true},
+    {fill:'#fdfdfb', label:'3', white:true},
+    {fill:'#fdfdfb', label:'4', white:true},
+    {fill:'#fdfdfb', label:'5', white:true},
+    {fill:'#7a4114', label:'6'},   /* ιώδιο */
+    {fill:'#eef1ee', label:'7'},   /* αιθανόλη */
+    {fill:'#e6efef', label:'8'},   /* νερό */
+    {fill:'#26302e', label:'9'},   /* άνθρακας */
+    {fill:'#f4efe2', label:'10'}   /* βαζελίνη */
+  ];
+  var g = document.getElementById('row');
+  if(g){
+    var NS='http://www.w3.org/2000/svg', step=62, x0=18;
+    subs.forEach(function(s,i){
+      var x = x0 + i*step;
+      function mk(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e;}
+      /* cap */
+      mk('rect',{x:x+11,y:14,width:16,height:11,rx:2,fill:'#b6c3ba'});
+      /* neck */
+      mk('rect',{x:x+13,y:24,width:12,height:12,fill:'#f6f8f5',stroke:'#c6d0c8','stroke-width':1});
+      /* body */
+      mk('rect',{x:x+2,y:34,width:34,height:74,rx:5,fill:'#f8faf7',stroke:'#c6d0c8','stroke-width':1.2});
+      /* contents */
+      mk('rect',{x:x+5,y:60,width:28,height:45,rx:3,fill:s.fill,stroke:s.white?'#dde3da':'none','stroke-width':s.white?1:0});
+      /* graduation ticks */
+      [72,84,96].forEach(function(y){
+        mk('line',{x1:x+2,y1:y,x2:x+9,y2:y,stroke:'#c6d0c8','stroke-width':1});
+      });
+      /* number */
+      var t = mk('text',{x:x+19,y:130,'text-anchor':'middle','font-family':"'IBM Plex Sans',sans-serif",'font-size':11,fill:s.white?'#a8571f':'#7c8d88','font-weight':s.white?600:400});
+      t.textContent = s.label;
+    });
+    /* bracket under the four identical whites */
+    var bx1 = x0 + 1*step, bx2 = x0 + 4*step + 38;
+    var p = document.createElementNS(NS,'path');
+    p.setAttribute('d','M'+bx1+' 138 v6 H'+bx2+' v-6');
+    p.setAttribute('fill','none'); p.setAttribute('stroke','#a8571f'); p.setAttribute('stroke-width','1.2');
+    g.appendChild(p);
+    var lt = document.createElementNS(NS,'text');
+    lt.setAttribute('x',(bx1+bx2)/2); lt.setAttribute('y',152);
+    lt.setAttribute('text-anchor','middle');
+    lt.setAttribute('font-family',"'IBM Plex Sans',sans-serif");
+    lt.setAttribute('font-size','10.5'); lt.setAttribute('fill','#a8571f');
+    lt.textContent = 'τέσσερα ταυτόσημα λευκά';
+    g.appendChild(lt);
+  }
+
+  /* ── Sidebar drawer ───────────────────────────────── */
+  var side=document.getElementById('side'), burger=document.getElementById('burger'), scrim=document.getElementById('scrim');
+  function setDrawer(open){
+    side.classList.toggle('open',open);
+    scrim.classList.toggle('on',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  }
+  burger.addEventListener('click',function(){setDrawer(!side.classList.contains('open'));});
+  scrim.addEventListener('click',function(){setDrawer(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+
+  /* ── Lesson timer ─────────────────────────────────── */
+  var ticks=[].slice.call(document.querySelectorAll('.tick'));
+  var clock=document.getElementById('clock'), segname=document.getElementById('segname');
+  var toggle=document.getElementById('toggle'), reset=document.getElementById('reset');
+  var started=null, elapsed=0, id=null;
+
+  function fmt(s){
+    var m=Math.floor(s/60), r=Math.floor(s%60);
+    return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+  }
+  function paint(){
+    var secs = elapsed + (started ? (Date.now()-started)/1000 : 0);
+    var mins = secs/60;
+    clock.textContent = fmt(secs);
+    var found=null;
+    ticks.forEach(function(t){
+      var a=+t.dataset.from, b=+t.dataset.to;
+      var on = mins>=a && mins<b;
+      t.setAttribute('data-active', on?'true':'false');
+      if(on) found=t;
+    });
+    if(!started && elapsed===0) segname.textContent='Το μάθημα δεν έχει ξεκινήσει';
+    else if(found) segname.textContent=found.querySelector('.lab').firstChild.textContent.trim();
+    else segname.textContent='Το μάθημα ολοκληρώθηκε';
+  }
+  toggle.addEventListener('click',function(){
+    if(started){
+      elapsed += (Date.now()-started)/1000; started=null;
+      clearInterval(id); id=null; toggle.textContent='Συνέχεια';
+    }else{
+      started=Date.now(); toggle.textContent='Παύση';
+      id=setInterval(paint,1000);
+    }
+    paint();
+  });
+  reset.addEventListener('click',function(){
+    clearInterval(id); id=null; started=null; elapsed=0;
+    toggle.textContent='Έναρξη'; paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

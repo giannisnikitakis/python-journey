@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φύλλο μαθητή · Εβδομάδα 5 — Πότε κάτι είναι ένα και πότε πολλά μαζί;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16211f;
+  --ink-soft:#4a5a56;
+  --ink-faint:#7c8d88;
+  --ground:#f1f4f0;
+  --sheet:#ffffff;
+  --rule:#d5ded7;
+  --rule-strong:#b6c3ba;
+
+  --green:#0f5d52;
+  --green-wash:#e7f0ec;
+  --amber:#a8571f;
+  --amber-wash:#f8efe4;
+  --indigo:#31456b;
+  --indigo-wash:#e8ecf4;
+  --wrong:#9c3535;
+  --wrong-wash:#f7e9e9;
+
+  --serif:'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --nav-h:60px;
+  --side-w:288px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 20px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--serif); font-size:18.5px; line-height:1.68; -webkit-font-smoothing:antialiased}
+
+/* Nav */
+.nav{position:fixed; inset:0 0 auto 0; height:var(--nav-h); z-index:50; display:flex; align-items:center; gap:16px; padding:0 20px; background:var(--green); color:#eaf2ef; border-bottom:1px solid #0a463e}
+.nav-title{font-family:var(--serif); font-weight:700; font-size:1.06rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav-title span{display:block; font-family:var(--sans); font-weight:400; font-size:.7rem; color:#9dc4b9; line-height:1.2; margin-top:1px}
+.nav-title a{color:inherit; text-decoration:none}
+.nav-title a:hover{text-decoration:underline; text-underline-offset:3px}
+.burger{display:none; background:none; border:1px solid rgba(255,255,255,.28); color:inherit; border-radius:5px; width:36px; height:34px; cursor:pointer; font-size:1.05rem; line-height:1; flex:0 0 auto}
+.nav-spacer{flex:1}
+.nav-actions{display:flex; gap:8px; font-family:var(--sans); flex:0 0 auto}
+.nav-btn{font-family:var(--sans); font-size:.78rem; font-weight:500; background:transparent; color:#c9e0d8; border:1px solid rgba(255,255,255,.25); border-radius:5px; padding:8px 13px; cursor:pointer; text-decoration:none; display:inline-block}
+.nav-btn:hover{background:rgba(255,255,255,.1); color:#fff}
+.nav-btn.solid{background:#eaf2ef; color:var(--green); border-color:#eaf2ef}
+.nav-btn.solid:hover{background:#fff}
+:focus-visible{outline:2.5px solid #f0b27a; outline-offset:2px}
+
+/* Sidebar */
+.side{position:fixed; top:var(--nav-h); bottom:0; left:0; width:var(--side-w); z-index:40; overflow-y:auto; background:var(--sheet); border-right:1px solid var(--rule); font-family:var(--sans); padding:20px 0 48px}
+.side h2{font-family:var(--sans); font-size:.72rem; font-weight:600; color:var(--ink-faint); margin:22px 20px 8px; padding-top:14px; border-top:1px solid var(--rule)}
+.side h2:first-child{border-top:0; padding-top:0; margin-top:4px}
+.side ol{list-style:none; margin:0; padding:0}
+.side a{display:grid; grid-template-columns:30px 1fr; align-items:baseline; gap:4px; padding:6px 20px 6px 16px; text-decoration:none; color:var(--ink-soft); font-size:.83rem; line-height:1.35; border-left:3px solid transparent}
+.side a:hover{background:var(--green-wash); color:var(--ink)}
+.side .num{font-variant-numeric:tabular-nums; font-size:.74rem; color:var(--ink-faint)}
+.side a[aria-current="page"]{border-left-color:var(--green); background:var(--green-wash); color:var(--green); font-weight:600}
+.side a[aria-current="page"] .num{color:var(--green)}
+.side a.pending{color:#9aa8a3}
+.side a.pending .ttl::after{content:''; display:inline-block; width:5px; height:5px; margin-left:7px; border:1px solid #c2cec8; border-radius:50%; vertical-align:.12em}
+.side-note{font-size:.72rem; color:var(--ink-faint); line-height:1.5; margin:20px 20px 0; padding-top:14px; border-top:1px solid var(--rule)}
+
+/* Layout */
+.wrap{margin-left:var(--side-w); padding-top:var(--nav-h)}
+main{max-width:800px; margin:0 auto; padding:0 32px 120px}
+
+/* Hero */
+.hero{padding:52px 0 32px; border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green); margin:0 0 10px}
+.hero h1{font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.8vw,3rem); line-height:1.12; margin:0 0 18px; letter-spacing:-.012em; max-width:15ch}
+.hero-lede{font-size:1.14rem; color:var(--ink-soft); max-width:58ch; margin:0}
+
+figure.vials{margin:32px 0 0; padding:24px 20px 18px; background:var(--sheet); border:1px solid var(--rule); border-radius:8px}
+figure.vials svg{display:block; width:100%; height:auto; max-width:620px; margin:0 auto}
+figure.vials figcaption{font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); margin-top:14px; text-align:center}
+
+/* Sections */
+section{padding-top:48px}
+h2.sec{font-family:var(--serif); font-weight:700; font-size:1.66rem; line-height:1.2; margin:0 0 6px; letter-spacing:-.008em}
+.sec-sub{font-family:var(--sans); font-size:.8rem; color:var(--ink-faint); margin:0 0 22px}
+h3{font-family:var(--serif); font-weight:700; font-size:1.22rem; margin:30px 0 8px}
+p{margin:0 0 14px; max-width:66ch}
+a.link{color:var(--indigo); text-underline-offset:3px}
+a.link:hover{background:var(--indigo-wash)}
+ul,ol.body{max-width:64ch; padding-left:22px; margin:0 0 16px}
+li{margin-bottom:7px}
+
+/* Rule box */
+.rulebox{border:2px solid var(--green); border-radius:9px; background:var(--green-wash); padding:20px 24px; margin:22px 0}
+.rulebox p{margin:0; font-size:1.16rem; font-weight:500; font-style:italic; max-width:none}
+.rulebox .bt{font-family:var(--sans); font-size:.76rem; font-weight:600; font-style:normal; color:var(--green); margin-bottom:8px; display:block}
+
+.box{border:1px solid var(--rule); border-left-width:4px; border-radius:0 8px 8px 0; background:var(--sheet); padding:16px 20px; margin:20px 0}
+.box p:last-child{margin-bottom:0}
+.box .bt{font-family:var(--sans); font-size:.78rem; font-weight:600; margin:0 0 6px}
+.box.safety{border-left-color:var(--amber); background:var(--amber-wash)}
+.box.safety .bt{color:var(--amber)}
+.box.digital{border-left-color:var(--indigo); background:var(--indigo-wash)}
+.box.digital .bt{color:var(--indigo)}
+
+/* Worksheet fields */
+.sheet{background:var(--sheet); border:1px solid var(--rule); border-radius:9px; padding:20px 22px; margin:20px 0}
+table.obs{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.82rem}
+table.obs th{background:var(--green-wash); color:var(--green); font-weight:600; font-size:.73rem; padding:8px 8px; text-align:right; border:1px solid var(--rule)}
+table.obs td{border:1px solid var(--rule); padding:0}
+table.obs td.n{width:34px; text-align:center; color:var(--ink-faint); font-variant-numeric:tabular-nums; padding:6px 0; background:#fafcfa}
+table.obs input{width:100%; border:0; background:transparent; font-family:var(--sans); font-size:.83rem; color:var(--ink); padding:9px 8px; min-width:0}
+table.obs input:focus{background:#fffbf0; outline:2px solid var(--green); outline-offset:-2px}
+
+.field{margin:16px 0}
+.field label{display:block; font-family:var(--sans); font-size:.83rem; font-weight:500; margin-bottom:6px; color:var(--ink)}
+.field .hintline{font-family:var(--sans); font-size:.78rem; color:var(--ink-faint); margin:-2px 0 7px}
+textarea, input.line{
+  width:100%; font-family:var(--serif); font-size:1rem; color:var(--ink);
+  background:#fdfefd; border:1px solid var(--rule); border-radius:6px; padding:10px 12px; line-height:1.6;
+}
+textarea{resize:vertical; min-height:88px}
+textarea:focus, input.line:focus{outline:2px solid var(--green); outline-offset:-1px; background:#fffbf0}
+ol.rules{list-style:none; counter-reset:r; padding:0; margin:12px 0 0; max-width:none}
+ol.rules li{counter-increment:r; display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:center; margin-bottom:9px}
+ol.rules li::before{content:counter(r) '.'; font-family:var(--sans); font-size:.85rem; color:var(--green); font-weight:600}
+.signrow{display:flex; gap:22px; margin-top:20px; flex-wrap:wrap}
+.signrow div{flex:1 1 200px}
+.signrow span{display:block; font-family:var(--sans); font-size:.74rem; color:var(--ink-faint); margin-top:5px}
+.signline{border-bottom:1.5px solid var(--rule-strong); height:34px}
+
+/* Questions to think about */
+.ask{margin:16px 0; padding:0; list-style:none; max-width:64ch; border-top:1px solid var(--rule)}
+.ask li{margin:0; padding:12px 4px 12px 34px; border-bottom:1px solid var(--rule); position:relative; font-style:italic; font-size:1.03rem; line-height:1.55}
+.ask li::before{content:'?'; position:absolute; left:6px; top:12px; font-family:var(--sans); font-style:normal; font-weight:600; font-size:.86rem; color:var(--green)}
+
+/* Glossary */
+table.gloss{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.85rem; margin-top:6px}
+table.gloss th{background:var(--green-wash); color:var(--green); font-size:.73rem; font-weight:600; padding:8px 10px; text-align:right; border:1px solid var(--rule)}
+table.gloss td{border:1px solid var(--rule); padding:8px 10px; text-align:right}
+table.gloss td.en{font-style:italic; color:var(--ink-soft)}
+table.gloss td.blank{height:34px; background:#fafcfa}
+
+/* ── Quiz ── */
+.qcard{background:var(--sheet); border:1px solid var(--rule); border-radius:10px; padding:20px 22px; margin-bottom:14px}
+.qhead{display:flex; gap:12px; align-items:baseline; margin-bottom:14px}
+.qnum{font-family:var(--sans); font-size:.76rem; font-weight:600; color:var(--green); flex:0 0 auto; padding-top:2px}
+.qtext{font-size:1.07rem; font-weight:500; margin:0; max-width:none}
+.opts{display:flex; flex-direction:column; gap:8px}
+.opt{
+  display:flex; gap:11px; align-items:flex-start; width:100%; text-align:right;
+  font-family:var(--sans); font-size:.92rem; line-height:1.5; color:var(--ink);
+  background:#fbfdfb; border:1.5px solid var(--rule); border-radius:7px;
+  padding:11px 14px; cursor:pointer; transition:border-color .12s ease, background .12s ease;
+}
+.opt:hover:not([disabled]){border-color:var(--rule-strong); background:#fff}
+.opt .mark{
+  flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--rule-strong);
+  display:flex; align-items:center; justify-content:center; font-size:.8rem; line-height:1; margin-top:1px;
+  font-weight:600; color:transparent;
+}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--green); background:var(--green-wash); color:var(--green); font-weight:500}
+.opt.correct .mark{border-color:var(--green); background:var(--green); color:#fff}
+.opt.incorrect{border-color:var(--wrong); background:var(--wrong-wash); color:var(--wrong)}
+.opt.incorrect .mark{border-color:var(--wrong); background:var(--wrong); color:#fff}
+.opt.dim{opacity:.5}
+.verdict{margin-top:14px; padding-top:13px; border-top:1px solid var(--rule); display:none}
+.verdict.show{display:block}
+.verdict .vt{font-family:var(--sans); font-size:.86rem; font-weight:600; margin:0 0 5px}
+.verdict.ok .vt{color:var(--green)}
+.verdict.no .vt{color:var(--wrong)}
+.verdict p.why{margin:0; font-size:1rem; color:var(--ink-soft); max-width:60ch}
+.hintbtn{
+  font-family:var(--sans); font-size:.76rem; background:transparent; border:1px solid var(--rule);
+  border-radius:5px; color:var(--ink-faint); padding:5px 10px; cursor:pointer; margin-top:12px;
+}
+.hintbtn:hover{color:var(--green); border-color:var(--green)}
+.hinttext{font-family:var(--sans); font-size:.84rem; color:var(--ink-soft); margin:10px 0 0; display:none; font-style:italic}
+.hinttext.show{display:block}
+
+.score{
+  background:var(--sheet); border:2px solid var(--green); border-radius:10px;
+  padding:22px 24px; margin-top:18px; display:none;
+}
+.score.show{display:block}
+.score h3{margin:0 0 6px; font-size:1.3rem}
+.score p{margin:0; color:var(--ink-soft); max-width:58ch}
+.score .big{font-family:var(--sans); font-size:2.4rem; font-weight:600; color:var(--green); line-height:1; margin-bottom:10px; font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex; gap:9px; flex-wrap:wrap; margin:18px 0 0; font-family:var(--sans)}
+.tool{font-family:var(--sans); font-size:.8rem; font-weight:500; background:var(--sheet); color:var(--green); border:1.5px solid var(--green); border-radius:6px; padding:8px 15px; cursor:pointer}
+.tool:hover{background:var(--green); color:#fff}
+.tool.ghost{border-color:var(--rule-strong); color:var(--ink-soft)}
+.tool.ghost:hover{background:var(--ink-soft); color:#fff; border-color:var(--ink-soft)}
+
+.foot{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule); font-family:var(--sans); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.foot a{color:var(--green); text-decoration:none; font-weight:500}
+.foot a:hover{text-decoration:underline}
+
+.scrim{position:fixed; inset:var(--nav-h) 0 0 0; background:rgba(22,33,31,.42); z-index:35; display:none}
+.scrim.on{display:block}
+
+@media (max-width:1040px){
+  .burger{display:block}
+  .side{transform:translateX(-100%); transition:transform .22s ease; box-shadow:0 0 40px rgba(0,0,0,.14)}
+  .side.open{transform:translateX(0)}
+  .wrap{margin-left:0}
+  main{padding:0 22px 90px}
+  .nav-btn.hideable{display:none}
+}
+@media (max-width:620px){
+  body{font-size:17.5px}
+  .nav{gap:10px; padding:0 12px}
+  .nav-title{font-size:.94rem}
+  .nav-title span{display:none}
+  table.obs{font-size:.75rem}
+  table.obs input{font-size:.76rem; padding:8px 5px}
+  .sheet{padding:14px}
+}
+@media print{
+  .nav,.side,.scrim,.toolbar,.hintbtn{display:none!important}
+  .wrap{margin:0; padding:0}
+  main{max-width:none; padding:0}
+  body{background:#fff; font-size:11pt}
+  section{page-break-inside:auto; padding-top:20px}
+  h2.sec{page-break-after:avoid}
+  .sheet,.box,.qcard,figure.vials,.rulebox{page-break-inside:avoid}
+  textarea,input.line{min-height:64px; background:#fff}
+  .verdict{display:none!important}
+  a.link::after{content:' (' attr(href) ')'; font-size:8pt; color:#555}
+}
+.meas{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.84rem}
+.meas th{background:var(--green-wash); color:var(--green); font-size:.73rem; font-weight:600; padding:8px; text-align:right; border:1px solid var(--rule); position:sticky; top:0}
+.meas td{border:1px solid var(--rule); padding:0}
+.meas td.lbl{padding:8px 10px; text-align:right; background:#fafcfb; color:var(--ink-soft)}
+.meas input{width:100%; border:0; background:transparent; font-family:var(--sans); font-size:.84rem; padding:9px 10px}
+.meas input:focus{background:#fffbf0; outline:2px solid var(--green); outline-offset:-2px}
+@media print{ .meas th{position:static} #pbox .toolbar{display:none} }
+button.yn{font-family:var(--sans);font-size:.78rem;min-width:52px;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink-faint);cursor:pointer}
+button.yn.yes{background:var(--green-wash);color:var(--green);border-color:var(--green);font-weight:600}
+button.yn.no{background:#fbf3ea;color:var(--amber);border-color:#e3c9b1}
+@media print{ #mixbox .toolbar, #mixbox select{display:none} }
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <button class="burger" id="burger" aria-label="Άνοιγμα καταλόγου μαθημάτων" aria-expanded="false">☰</button>
+  <h1 class="nav-title"><a href="ximeia.html" title="Όλα τα μαθήματα">Μαθήματα Χημείας Β΄ Γυμνασίου</a><span>Φύλλο μαθητή</span></h1>
+  <div class="nav-spacer"></div>
+  <div class="nav-actions">
+    <a class="nav-btn hideable" href="mathima-05.html">Οδηγός καθηγητή</a>
+    <button class="nav-btn solid" id="printBtn">Εκτύπωση</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<nav class="side" id="side" aria-label="Κατάλογος μαθημάτων">
+  <h2>Ενότητα 1 · Εισαγωγή στη Χημεία</h2>
+  <ol>
+    <li><a href="mathima-01-mathitis.html"><span class="num">01</span><span class="ttl">Τι είναι η Χημεία &amp; το εργαστήριο</span></a></li>
+    <li><a href="mathima-02-mathitis.html"><span class="num">02</span><span class="ttl">Καταστάσεις των υλικών</span></a></li>
+    <li><a href="mathima-03-mathitis.html"><span class="num">03</span><span class="ttl">Φυσικές ιδιότητες — πυκνότητα</span></a></li>
+  </ol>
+  <h2>Ενότητα 2 · Από το νερό στο άτομο</h2>
+  <ol>
+    <li><a href="mathima-04-mathitis.html"><span class="num">04</span><span class="ttl">Το νερό στη ζωή μας</span></a></li>
+    <li><a href="mathima-05-mathitis.html" aria-current="page"><span class="num">05</span><span class="ttl">Το νερό ως διαλύτης — Μείγματα</span></a></li>
+    <li><a href="mathima-06-mathitis.html"><span class="num">06</span><span class="ttl">Διαλύματα — η διάλυση</span></a></li>
+    <li><a href="mathima-07-mathitis.html"><span class="num">07</span><span class="ttl">Περιεκτικότητα % w/w</span></a></li>
+    <li><a href="mathima-08-mathitis.html" class="pending"><span class="num">08</span><span class="ttl">Περιεκτικότητα % w/v</span></a></li>
+    <li><a href="mathima-09-mathitis.html" class="pending"><span class="num">09</span><span class="ttl">% v/v και αραίωση</span></a></li>
+    <li><a href="mathima-10-mathitis.html" class="pending"><span class="num">10</span><span class="ttl">Ρύπανση του νερού</span></a></li>
+    <li><a href="mathima-11-mathitis.html" class="pending"><span class="num">11</span><span class="ttl">Διαχωρισμός μειγμάτων Ι</span></a></li>
+    <li><a href="mathima-12-mathitis.html" class="pending"><span class="num">12</span><span class="ttl">Διαχωρισμός μειγμάτων ΙΙ</span></a></li>
+    <li><a href="mathima-13-mathitis.html" class="pending"><span class="num">13</span><span class="ttl">Εμπέδωση &amp; έρευνα νερού</span></a></li>
+    <li><a href="mathima-14-mathitis.html" class="pending"><span class="num">14</span><span class="ttl">Ηλεκτρόλυση του νερού</span></a></li>
+    <li><a href="mathima-15-mathitis.html" class="pending"><span class="num">15</span><span class="ttl">Φυσικές σταθερές των ουσιών</span></a></li>
+    <li><a href="mathima-16-mathitis.html" class="pending"><span class="num">16</span><span class="ttl">Χημική αντίδραση</span></a></li>
+    <li><a href="mathima-17-mathitis.html" class="pending"><span class="num">17</span><span class="ttl">Άτομα &amp; μόρια</span></a></li>
+    <li><a href="mathima-18-mathitis.html" class="pending"><span class="num">18</span><span class="ttl">Υποατομικά σωματίδια — ιόντα</span></a></li>
+    <li><a href="mathima-19-mathitis.html" class="pending"><span class="num">19</span><span class="ttl">Σύμβολα &amp; Περιοδικός Πίνακας</span></a></li>
+    <li><a href="mathima-20-mathitis.html" class="pending"><span class="num">20</span><span class="ttl">Χημική εξίσωση — διατήρηση μάζας</span></a></li>
+    <li><a href="mathima-21-mathitis.html" class="pending"><span class="num">21</span><span class="ttl">Εμπέδωση &amp; project ατόμου</span></a></li>
+  </ol>
+  <h2>Ενότητα 3 · Ατμοσφαιρικός αέρας</h2>
+  <ol>
+    <li><a href="mathima-22-mathitis.html" class="pending"><span class="num">22</span><span class="ttl">Σύσταση του ατμοσφαιρικού αέρα</span></a></li>
+    <li><a href="mathima-23-mathitis.html" class="pending"><span class="num">23</span><span class="ttl">Οξυγόνο</span></a></li>
+    <li><a href="mathima-24-mathitis.html" class="pending"><span class="num">24</span><span class="ttl">Διοξείδιο του άνθρακα</span></a></li>
+    <li><a href="mathima-25-mathitis.html" class="pending"><span class="num">25</span><span class="ttl">Ρύπανση του αέρα — αιθαλομίχλη</span></a></li>
+    <li><a href="mathima-26-mathitis.html" class="pending"><span class="num">26</span><span class="ttl">Project ποιότητας αέρα</span></a></li>
+  </ol>
+  <h2>Ενότητα 4 · Έδαφος</h2>
+  <ol>
+    <li><a href="mathima-27-mathitis.html" class="pending"><span class="num">27</span><span class="ttl">Έδαφος &amp; υπέδαφος</span></a></li>
+    <li><a href="mathima-28-mathitis.html" class="pending"><span class="num">28</span><span class="ttl">Ρύπανση του εδάφους</span></a></li>
+    <li><a href="mathima-29-mathitis.html" class="pending"><span class="num">29</span><span class="ttl">Project εδάφους &amp; ολοκλήρωση</span></a></li>
+  </ol>
+  <h2>Κλείσιμο</h2>
+  <ol>
+    <li><a href="mathima-30-mathitis.html" class="pending"><span class="num">30</span><span class="ttl">Τελική σύνθεση &amp; portfolio</span></a></li>
+  </ol>
+  <p class="side-note">Ο κύκλος σημαίνει ότι το φύλλο αυτού του μαθήματος δεν έχει γραφτεί ακόμη.</p>
+</nav>
+
+<div class="wrap">
+<main>
+
+  <div class="hero">
+    <p class="kicker">Εβδομάδα 5 · Φύλλο μαθητή</p>
+    <h1>Πότε κάτι είναι ένα και πότε πολλά μαζί;</h1>
+    <p class="hero-lede">Ένα ποτήρι νερό. Ένα ποτήρι γάλα. Ένα άδειο ποτήρι — που έχει μέσα αέρα. Ποιο είναι «ένα πράγμα» και ποιο πολλά ανακατεμένα; Σήμερα θα το βρεις με το μάτι — και μετά ένα λέιζερ θα σου δείξει ό,τι το μάτι δεν βλέπει.</p>
+
+    <figure class="vials">
+      <svg viewBox="0 0 560 170" role="img" aria-label="Τρία ποτήρια και ένα λέιζερ">
+        <g font-family="'IBM Plex Sans',sans-serif" font-size="11" text-anchor="middle">
+          <rect x="20" y="78" width="16" height="10" rx="2" fill="#4a5a56"/>
+          <g transform="translate(70,0)"><rect x="0" y="30" width="120" height="110" rx="8" fill="#eef6f8" stroke="#b6c3ba"/><text x="60" y="158" fill="#0f5d52" font-weight="600">αλατόνερο</text></g>
+          <g transform="translate(225,0)"><rect x="0" y="30" width="120" height="110" rx="8" fill="#f4f4f0" stroke="#b6c3ba"/><text x="60" y="158" fill="#0f5d52" font-weight="600">νερό + λίγο γάλα</text></g>
+          <g transform="translate(380,0)"><rect x="0" y="30" width="120" height="110" rx="8" fill="#e9dfcf" stroke="#b6c3ba"/><text x="60" y="158" fill="#0f5d52" font-weight="600">λασπόνερο</text></g>
+          <text x="40" y="70" fill="#4a5a56">λέιζερ</text>
+        </g>
+      </svg>
+      <figcaption>Αν περάσεις μια δέσμη λέιζερ από το πλάι, σε ποιο ποτήρι θα φαίνεται η δέσμη μέσα στο υγρό;</figcaption>
+    </figure>
+  </div>
+
+  <section id="ena">
+    <h2 class="sec">Ένα ή πολλά;</h2>
+    <p class="sec-sub">Πριν δεις τα δείγματα</p>
+    <div class="sheet">
+      <div class="field" style="margin-top:0"><label for="q1">Το <strong>γάλα</strong> είναι ένα πράγμα ή πολλά μαζί; Γιατί;</label><input class="line" id="q1" type="text"></div>
+      <div class="field"><label for="q2">Ο <strong>αέρας</strong> είναι ένα πράγμα ή πολλά μαζί;</label><input class="line" id="q2" type="text"></div>
+      <div class="field" style="margin-bottom:0"><label for="q3">Λέιζερ από το πλάι: σε ποιο από τα τρία ποτήρια πάνω πιστεύεις ότι θα φαίνεται η δέσμη μέσα στο υγρό;</label><input class="line" id="q3" type="text"></div>
+    </div>
+    <div class="rulebox">
+      <span class="bt">Δύο λέξεις</span>
+      <p><strong>Καθαρή ουσία</strong>: ένα μόνο είδος σωματιδίων. <strong>Μείγμα</strong>: δύο ή περισσότερες ουσίες μαζί, που η καθεμία κρατάει τις ιδιότητές της. Ένα μείγμα είναι <strong>ετερογενές</strong> αν βλέπεις διαφορετικά μέρη, και <strong>ομογενές</strong> αν φαίνεται ίδιο παντού.</p>
+    </div>
+  </section>
+
+  <section id="stathmos">
+    <h2 class="sec">Ο σταθμός ταξινόμησης</h2>
+    <p class="sec-sub">Δώδεκα δείγματα — και ένα «άδειο» ποτήρι</p>
+    <div class="box safety">
+      <p class="bt">Ασφάλεια</p>
+      <p><strong>Κανένα δείγμα δεν δοκιμάζεται</strong>, ούτε τα φάρμακα. Το <strong>λέιζερ ποτέ στα μάτια</strong> — ούτε στα δικά σου ούτε κανενός άλλου, ούτε σε καθρέφτη. Πάντα χαμηλά, οριζόντια, προς τον τοίχο.</p>
+    </div>
+    <p>Για κάθε δείγμα: κοίτα, κούνησε, περίμενε λίγο. Μετά, στο σκοτάδι, πέρασε τη δέσμη λέιζερ από το πλάι. Στο τέλος διάλεξε κατηγορία.</p>
+    <div class="sheet">
+      <div style="overflow-x:auto">
+        <table class="meas" id="sortTable" style="min-width:620px">
+          <thead><tr><th style="width:22%">Δείγμα</th><th>Φαίνονται μέρη;</th><th>Κατακάθεται;</th><th>Φαίνεται η δέσμη;</th><th style="width:22%">Κατηγορία</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint);margin:10px 0 0">Πάτα στα κουτάκια για «ναι» / «όχι». Η κατηγορία είναι δική σου απόφαση.</p>
+    </div>
+    <div class="sheet">
+      <div class="field" style="margin-top:0"><label for="s1">Ποια δείγματα φαίνονταν ομογενή με το μάτι, αλλά η δέσμη του λέιζερ φάνηκε μέσα τους;</label><textarea id="s1"></textarea></div>
+      <div class="field"><label for="s2">Γιατί πιστεύεις ότι στα δείγματα αυτά φαίνεται η δέσμη, ενώ στο αλατόνερο όχι;</label><textarea id="s2"></textarea></div>
+      <div class="field" style="margin-bottom:0"><label for="s3">Άλλαξες γνώμη για το γάλα ή για τον αέρα από την αρχή του μαθήματος;</label><textarea id="s3"></textarea></div>
+    </div>
+    <div class="rulebox">
+      <span class="bt">Από το μικρότερο στο μεγαλύτερο σωματίδιο</span>
+      <p><strong>Διάλυμα</strong>: τα σωματίδια είναι όσο τα μόρια — το φως περνάει, η δέσμη δεν φαίνεται, τίποτα δεν κατακάθεται. <strong>Κολλοειδές</strong>: σωματίδια αόρατα στο μάτι αλλά αρκετά μεγάλα για να σκορπίσουν το φως. <strong>Εναιώρημα</strong>: ακόμα μεγαλύτερα σωματίδια, που με τον καιρό κατακάθονται. Αυτό που κάνει τη δέσμη να φαίνεται λέγεται <strong>φαινόμενο Tyndall</strong>.</p>
+    </div>
+  </section>
+
+  <section id="fakos">
+    <h2 class="sec">Ο μεγεθυντικός φακός</h2>
+    <p class="sec-sub">Πώς θα φαίνονταν τα δείγματα αν έβλεπες τα σωματίδια</p>
+    <div class="box digital">
+      <p class="bt">Πώς δουλεύει</p>
+      <p>Διάλεξε δείγμα. Αριστερά βλέπεις το ποτήρι και μπορείς να ανάψεις το λέιζερ. Δεξιά, ο «φακός» δείχνει τα σωματίδια σε τεράστια μεγέθυνση: τα μπλε είναι μόρια νερού. Ό,τι άλλο υπάρχει έχει άλλο χρώμα και μέγεθος.</p>
+    </div>
+    <div class="sheet" id="mixbox">
+      <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);margin-bottom:12px">
+        <label>Δείγμα <select id="mixSel" style="font:inherit;padding:4px 6px;border:1px solid var(--rule);border-radius:4px"></select></label>
+        <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="laserChk"> Λέιζερ</label>
+        <button class="tool ghost" id="shakeBtn" style="padding:4px 12px">Ανακίνηση</button>
+      </div>
+      <canvas id="mixCv" width="700" height="300" aria-label="Ποτήρι και μεγεθυμένα σωματίδια" style="display:block;width:100%;border:1px solid var(--rule);border-radius:6px;background:#fbfdfc"></canvas>
+    </div>
+    <div class="sheet">
+      <div class="field" style="margin-top:0"><label for="f1">Τι κοινό έχουν όλα τα δείγματα όπου φαίνεται η δέσμη;</label><textarea id="f1"></textarea></div>
+      <div class="field" style="margin-bottom:0"><label for="f2">Πάτα «Ανακίνηση» στο λασπόνερο και στο γάλα, και περίμενε. Τι διαφορετικό κάνουν τα μεγάλα σωματίδια στα δύο;</label><textarea id="f2"></textarea></div>
+    </div>
+  </section>
+
+  <section id="farmakeio">
+    <h2 class="sec">Στο φαρμακείο</h2>
+    <p class="sec-sub">Τέσσερα σκευάσματα — σε ποια κατηγορία ανήκει το καθένα;</p>
+    <div class="sheet">
+      <table class="meas">
+        <thead><tr><th style="width:30%">Σκεύασμα</th><th>Τι γράφει η ετικέτα;</th><th>Κατηγορία — και γιατί</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Φυσιολογικός ορός</td><td><input type="text" aria-label="ορός ετικέτα"></td><td><input type="text" aria-label="ορός κατηγορία"></td></tr>
+          <tr><td class="lbl">Σιρόπι</td><td><input type="text" aria-label="σιρόπι ετικέτα"></td><td><input type="text" aria-label="σιρόπι κατηγορία"></td></tr>
+          <tr><td class="lbl">Εναιώρημα</td><td><input type="text" aria-label="εναιώρημα ετικέτα"></td><td><input type="text" aria-label="εναιώρημα κατηγορία"></td></tr>
+          <tr><td class="lbl">Κρέμα</td><td><input type="text" aria-label="κρέμα ετικέτα"></td><td><input type="text" aria-label="κρέμα κατηγορία"></td></tr>
+        </tbody>
+      </table>
+      <div class="field" style="margin-bottom:0"><label for="ph1">Γιατί κάποια φάρμακα γράφουν «ανακινείται καλά πριν από τη χρήση»; Τι θα γινόταν αν δεν το κουνούσες;</label><textarea id="ph1"></textarea></div>
+    </div>
+  </section>
+
+  <section id="tetradio">
+    <h2 class="sec">Το τετράδιο της εβδομάδας</h2>
+    <p class="sec-sub">Ποσοστά στο χαρτί, ένα «κλειδί αναγνώρισης» σε Python</p>
+    <div class="box digital">
+      <p class="bt">Άνοιξέ το στο Colab</p>
+      <p><a class="link" href="https://colab.research.google.com/github/giannisnikitakis/python-journey/blob/main/notebooks/ximeia-05-meigmata.ipynb">ximeia-05-meigmata.ipynb</a> — πρώτη δουλειά: <em>Αρχείο → Αποθήκευση αντιγράφου στο Drive</em>.</p>
+    </div>
+    <p>Στο <strong>Μέρος Α</strong>: πόσο οξυγόνο έχει το δωμάτιό σου, πόσος χρυσός είναι ένα δαχτυλίδι 18 καρατίων, πόσο αλάτι έχει ο ορός. Στο <strong>Μέρος Β</strong> γράφεις μια συνάρτηση που κάνει ό,τι έκανες στον σταθμό: παίρνει απαντήσεις «ναι/όχι» και βγάζει κατηγορία. Μετά προσομοιώνεις με το <code>random</code> γιατί ένα εναιώρημα κατακάθεται και ένα κολλοειδές όχι.</p>
+  </section>
+
+  <section id="kouiz">
+    <h2 class="sec">Έλεγξε τον εαυτό σου</h2>
+    <p class="sec-sub">Πέντε ερωτήσεις. Κάνε κλικ σε μια απάντηση και θα δεις αμέσως αν είναι σωστή. Δεν μπαίνει βαθμός πουθενά.</p>
+    <div id="quiz"></div>
+    <div class="score" id="score" role="status" aria-live="polite">
+      <div class="big" id="scoreBig">0 / 5</div>
+      <h3 id="scoreTitle"></h3>
+      <p id="scoreText"></p>
+    </div>
+    <div class="toolbar"><button class="tool ghost" id="quizReset">Ξαναπροσπάθησε</button></div>
+  </section>
+
+  <section id="apostoli">
+    <h2 class="sec">Η αποστολή σου</h2>
+    <p class="sec-sub">Για το σπίτι, αν σου αρέσει</p>
+    <p>Κυνήγι μειγμάτων: βρες στο σπίτι δύο παραδείγματα για κάθε κατηγορία — διάλυμα, κολλοειδές, εναιώρημα, ετερογενές — και ένα <strong>στερεό</strong> μείγμα. Και την επόμενη φορά που ο ήλιος μπαίνει από το παράθυρο σε δωμάτιο με σκόνη, κοίτα τις ακτίνες: τι βλέπεις;</p>
+    <div class="box">
+      <p class="bt" style="color:var(--green)">Στο τετράδιο</p>
+      <p>Φτιάξε έναν «οδηγό αναγνώρισης»: ένα δέντρο με ερωτήσεις ναι/όχι («Φαίνονται μέρη;» «Φαίνεται η δέσμη;» …) που ξεκινάει από ένα άγνωστο δείγμα και καταλήγει στην κατηγορία του. Ζωγράφισε δίπλα σε κάθε κατηγορία πώς θα φαίνονταν τα σωματίδια.</p>
+    </div>
+    <div class="toolbar">
+      <button class="tool" id="printBtn2">Εκτύπωση φύλλου</button>
+      <button class="tool ghost" id="clearAll">Καθάρισε τι έγραψα</button>
+    </div>
+    <div class="foot">
+      <span>Εβδομάδα 5 από 30</span>
+      <a href="mathima-06-mathitis.html">Επόμενο: Διαλύματα — η διάλυση</a>
+    </div>
+  </section>
+
+
+</main>
+</div>
+
+<script>
+(function(){
+  function fitc(cv){var dpr=window.devicePixelRatio||1,w=cv.clientWidth||cv.width,h=parseInt(cv.getAttribute('height'),10);
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return {c:c,w:w,h:h};}
+
+  /* ── Πίνακας ταξινόμησης ── */
+  var SAMPLES=['1 · Νερό','2 · Αλατόνερο','3 · Ζαχαρόνερο','4 · Νερό με λίγο γάλα','5 · Νερό και λάδι','6 · Νερό με άμμο/χώμα',
+               '7 · Ξίδι','8 · Τσάι','9 · Χυμός με ίνες','10 · Σόδα','11 · Φυσιολογικός ορός','12 · Εναιώρημα φαρμάκου','Το «άδειο» ποτήρι (αέρας)'];
+  var CATS=['—','καθαρή ουσία','διάλυμα','κολλοειδές','εναιώρημα','ετερογενές (με το μάτι)'];
+  var tb=document.querySelector('#sortTable tbody');
+  SAMPLES.forEach(function(s,i){
+    var tr=document.createElement('tr');
+    var tog=function(k){return '<td style="text-align:center"><button class="yn" data-r="'+i+'" data-k="'+k+'" aria-label="'+s+' ερώτηση '+(k+1)+'">–</button></td>';};
+    var sel='<td><select aria-label="κατηγορία '+s+'" style="width:100%;font:inherit;font-size:.8rem;border:0;background:transparent;padding:8px 6px">'+CATS.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select></td>';
+    tr.innerHTML='<td class="lbl">'+s+'</td>'+tog(0)+tog(1)+tog(2)+sel;
+    tb.appendChild(tr);
+  });
+  tb.addEventListener('click',function(e){
+    var b=e.target.closest('button.yn'); if(!b) return;
+    var t=b.textContent; b.textContent= t==='–'?'ναι':(t==='ναι'?'όχι':'–');
+    b.classList.toggle('yes',b.textContent==='ναι'); b.classList.toggle('no',b.textContent==='όχι');
+  });
+
+  /* ── Ο μεγεθυντικός φακός ── */
+  /* είδος: [όνομα, χρώμα ποτηριού, ορατότητα δέσμης, τύπος σωματιδίων] */
+  var MIX=[
+    {n:'Καθαρό νερό', cup:'#eef6f8', beam:0, kind:'pure'},
+    {n:'Αλατόνερο', cup:'#eef6f8', beam:0, kind:'salt'},
+    {n:'Ζαχαρόνερο', cup:'#f2f5f0', beam:0, kind:'sugar'},
+    {n:'Νερό με λίγο γάλα', cup:'#f4f4f0', beam:0.85, kind:'colloid'},
+    {n:'Λασπόνερο', cup:'#e9dfcf', beam:0.6, kind:'susp'},
+    {n:'Νερό και λάδι', cup:'#eef6f8', beam:0, kind:'layers'},
+    {n:'Αέρας', cup:'#ffffff', beam:0, kind:'air'}
+  ];
+  var mixSel=document.getElementById('mixSel'), laser=document.getElementById('laserChk'), mixCv=document.getElementById('mixCv');
+  MIX.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m.n;mixSel.appendChild(o);});
+  var P=[], t0=0;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function add(n,r,col,opts){for(var i=0;i<n;i++)P.push({x:rnd(0.05,0.95),y:rnd(0.05,0.95),vx:rnd(-1,1),vy:rnd(-1,1),r:r,c:col,o:opts||{}});}
+  function setup(){
+    P=[]; var k=MIX[+mixSel.value].kind;
+    if(k==='air'){ add(16,4,'#7d8fa3',{pair:1,fast:1}); add(5,4,'#d05a4a',{pair:1,fast:1}); add(1,4.5,'#8a5ab0',{fast:1}); return; }
+    if(k==='layers'){ add(70,4,'#5b9bd5',{lower:1}); add(28,6,'#d8b84a',{upper:1}); return; }
+    add(k==='colloid'||k==='susp'?150:160,4,'#5b9bd5');
+    if(k==='salt'){ add(9,3.6,'#e08a3c'); add(9,4.6,'#4caf7a'); }
+    if(k==='sugar'){ add(8,7,'#e7e2d2',{ring:1}); }
+    if(k==='colloid'){ add(6,15,'rgba(250,248,236,.95)',{ring:1,big:1}); }
+    if(k==='susp'){ add(6,18,'#8a6d4a',{big:1,settle:1}); }
+  }
+  function step(){
+    var k=MIX[+mixSel.value].kind;
+    P.forEach(function(p){
+      var sp=p.o.fast?0.012:(p.o.big?0.0012:0.006);
+      p.vx+=rnd(-0.5,0.5); p.vy+=rnd(-0.5,0.5); p.vx*=0.8; p.vy*=0.8;
+      p.x+=p.vx*sp; p.y+=p.vy*sp;
+      if(p.o.settle){ p.y+=0.0016; }
+      var lo=0.04, hi=0.96;
+      if(p.o.upper){ hi=0.45; } if(p.o.lower){ lo=0.5; }
+      if(p.x<0.04){p.x=0.04;p.vx=Math.abs(p.vx);} if(p.x>0.96){p.x=0.96;p.vx=-Math.abs(p.vx);}
+      if(p.y<lo){p.y=lo;p.vy=Math.abs(p.vy);} if(p.y>hi){p.y=hi;p.vy=-Math.abs(p.vy);}
+    });
+  }
+  function beamStrength(){
+    var m=MIX[+mixSel.value];
+    if(m.kind!=='susp') return m.beam;
+    var big=P.filter(function(p){return p.o.settle;}), up=big.filter(function(p){return p.y<0.8;}).length;
+    return m.beam*up/Math.max(1,big.length);
+  }
+  function drawMix(){
+    var o=fitc(mixCv),c=o.c,w=o.w,h=o.h,m=MIX[+mixSel.value];
+    c.clearRect(0,0,w,h);
+    /* ποτήρι */
+    var cx=40, cy=40, cw=Math.min(200,w*0.32), ch=h-80;
+    c.fillStyle=m.cup; c.fillRect(cx,cy+20,cw,ch-20);
+    if(m.kind==='layers'){ c.fillStyle='#ecd98a'; c.fillRect(cx,cy+20,cw,ch*0.28); }
+    if(m.kind==='susp'){ var settled=P.filter(function(p){return p.o.settle&&p.y>0.8;}).length;
+      var frac=settled/Math.max(1,P.filter(function(p){return p.o.settle;}).length);
+      c.fillStyle='rgba(138,109,74,'+(0.15+0.5*frac)+')'; c.fillRect(cx,cy+ch-8-14*frac,cw,8+14*frac);
+      c.fillStyle='rgba(233,223,207,'+(1-frac*0.75)+')'; c.fillRect(cx,cy+20,cw,ch-36); }
+    if(m.kind==='air'){ c.fillStyle='#ffffff'; c.fillRect(cx,cy+20,cw,ch-20); }
+    c.strokeStyle='#8fa59a'; c.lineWidth=2.5; c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx,cy+ch); c.lineTo(cx+cw,cy+ch); c.lineTo(cx+cw,cy); c.stroke();
+    var by=cy+ch*0.55;
+    c.fillStyle='#4a5a56'; c.fillRect(6,by-5,22,10);
+    if(laser.checked){
+      c.strokeStyle='rgba(214,69,69,.35)'; c.lineWidth=1; c.setLineDash([2,5]);
+      c.beginPath(); c.moveTo(28,by); c.lineTo(cx,by); c.moveTo(cx+cw,by); c.lineTo(w*0.47,by); c.stroke(); c.setLineDash([]);
+      var s=beamStrength(); if(s>0.02){ c.strokeStyle='rgba(214,69,69,'+s+')'; c.lineWidth=2+4*s; c.beginPath(); c.moveTo(cx,by); c.lineTo(cx+cw,by); c.stroke(); }
+      c.fillStyle='#d64545'; c.beginPath(); c.arc(w*0.47,by,4,0,Math.PI*2); c.fill();
+    }
+    c.font='600 11px "IBM Plex Sans",sans-serif'; c.fillStyle='#0f5d52'; c.textAlign='center'; c.fillText(m.n,cx+cw/2,h-14);
+    /* φακός */
+    var R=Math.min(h/2-14,(w*0.5)/2-10), zx=w*0.74, zy=h/2;
+    c.strokeStyle='#b6c3ba'; c.lineWidth=1; c.setLineDash([3,4]);
+    c.beginPath(); c.moveTo(cx+cw,cy+ch*0.4); c.lineTo(zx-R*0.7,zy-R*0.7); c.moveTo(cx+cw,cy+ch*0.6); c.lineTo(zx-R*0.7,zy+R*0.7); c.stroke(); c.setLineDash([]);
+    c.save(); c.beginPath(); c.arc(zx,zy,R,0,Math.PI*2); c.fillStyle='#fdfefe'; c.fill(); c.clip();
+    P.forEach(function(p){
+      var X=zx-R+p.x*2*R, Y=zy-R+p.y*2*R;
+      c.fillStyle=p.c;
+      if(p.o.pair){ c.beginPath(); c.arc(X-p.r*0.6,Y,p.r,0,Math.PI*2); c.arc(X+p.r*0.6,Y,p.r,0,Math.PI*2); c.fill(); }
+      else { c.beginPath(); c.arc(X,Y,p.r,0,Math.PI*2); c.fill(); }
+      if(p.o.ring){ c.strokeStyle='#b8b09a'; c.lineWidth=1; c.stroke(); }
+    });
+    c.restore();
+    c.strokeStyle='#4a5a56'; c.lineWidth=3; c.beginPath(); c.arc(zx,zy,R,0,Math.PI*2); c.stroke();
+    c.font='10px "IBM Plex Sans",sans-serif'; c.fillStyle='#7c8d88'; c.textAlign='center';
+    c.fillText('μεγέθυνση: τα σωματίδια δεν είναι σε κλίμακα μεταξύ τους',zx,h-4);
+  }
+  var running=true;
+  function loop(){ step(); drawMix(); requestAnimationFrame(loop); }
+  mixSel.addEventListener('change',setup);
+  document.getElementById('shakeBtn').addEventListener('click',setup);
+  laser.addEventListener('change',drawMix);
+  window.addEventListener('resize',drawMix);
+  setup(); requestAnimationFrame(loop);
+
+  /* Quiz data */
+  var QS=[
+    {q:'Ο αέρας που αναπνέεις είναι…',
+     hint:'Τι αέρια έχει μέσα; Φαίνονται χωριστά;',
+     opts:['Καθαρή ουσία','Ομογενές μείγμα (διάλυμα αερίων)','Ετερογενές μείγμα','Κολλοειδές'],
+     a:1, ok:'Σωστά.', no:'Όχι ακόμα.',
+     why:'Ο αέρας είναι περίπου 78% άζωτο, 21% οξυγόνο, λίγο αργό, διοξείδιο του άνθρακα και υδρατμοί — ανακατεμένα σε επίπεδο μορίων, ίδια παντού. Ένα διάλυμα δεν χρειάζεται να είναι υγρό.'},
+    {q:'Η δέσμη λέιζερ φαίνεται μέσα στο νερό με λίγο γάλα, αλλά όχι μέσα στο αλατόνερο. Γιατί;',
+     hint:'Τι πρέπει να «χτυπήσει» το φως για να φτάσει στα μάτια σου από το πλάι;',
+     opts:['Το γάλα είναι πιο πυκνό','Το γάλα έχει σταγονίδια αρκετά μεγάλα για να σκορπίζουν το φως','Το αλάτι απορροφά το κόκκινο φως','Το λέιζερ δεν περνάει από το αλατόνερο'],
+     a:1, ok:'Ακριβώς.', no:'Σκέψου το μέγεθος των σωματιδίων.',
+     why:'Στο αλατόνερο τα σωματίδια είναι όσο τα μόρια, και το φως περνάει ανάμεσά τους. Τα σταγονίδια λίπους του γάλακτος είναι χιλιάδες φορές μεγαλύτερα και σκορπίζουν το φως προς όλες τις μεριές — και προς τα μάτια σου. Αυτό είναι το φαινόμενο Tyndall.'},
+    {q:'Ένα φάρμακο γράφει «ανακινείται καλά πριν από τη χρήση». Τι είναι πιθανότατα;',
+     hint:'Τι παθαίνει αν μείνει ακίνητο;',
+     opts:['Διάλυμα','Εναιώρημα','Καθαρή ουσία','Αέριο'],
+     a:1, ok:'Ναι.', no:'Σκέψου ποιο είδος κατακάθεται.',
+     why:'Στο εναιώρημα τα σωματίδια του φαρμάκου είναι αρκετά μεγάλα για να κατακάθονται. Αν δεν το κουνήσεις, η πρώτη δόση έχει λίγο φάρμακο και η τελευταία πολύ.'},
+    {q:'Ποιο από αυτά είναι καθαρή ουσία;',
+     hint:'Ένα μόνο είδος σωματιδίων.',
+     opts:['Θαλασσινό νερό','Χρυσός 18 καρατίων','Αποσταγμένο νερό','Ξίδι'],
+     a:2, ok:'Σωστά.', no:'Ξαναδές τι σημαίνει «καθαρή ουσία».',
+     why:'Το αποσταγμένο νερό έχει μόνο μόρια νερού. Το θαλασσινό νερό και το ξίδι είναι διαλύματα. Ο χρυσός 18 καρατίων είναι κράμα: 75% χρυσός και 25% άλλα μέταλλα — στερεό μείγμα.'},
+    {q:'Πώς ξεχωρίζεις αλατόνερο από καθαρό νερό χωρίς να το δοκιμάσεις;',
+     hint:'Το λέιζερ βοηθάει εδώ;',
+     opts:['Με το λέιζερ','Αφήνοντας λίγο να εξατμιστεί — μένει αλάτι','Από το χρώμα','Δεν γίνεται'],
+     a:1, ok:'Ναι.', no:'Το λέιζερ δεν τα ξεχωρίζει.',
+     why:'Και στα δύο η δέσμη είναι αόρατη, γιατί και τα δύο έχουν σωματίδια μεγέθους μορίου. Αν όμως εξατμίσεις το νερό, το αλάτι μένει πίσω. (Και η πυκνότητα της Εβδομάδας 3 θα έδειχνε διαφορά.)'}
+  ];
+  var FINISH=[
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με τον μεγεθυντικό φακό και το λέιζερ, και διάβασε τις εξηγήσεις.'],
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με τον μεγεθυντικό φακό και το λέιζερ, και διάβασε τις εξηγήσεις.'],
+    ['Αξίζει μια δεύτερη ματιά.','Ξαναπαίξε με τον μεγεθυντικό φακό και το λέιζερ, και διάβασε τις εξηγήσεις.'],
+    ['Καλή αρχή.','Οι μισές ιδέες είναι εκεί. Ξαναδές τις εξηγήσεις των υπολοίπων.'],
+    ['Πολύ καλά.','Ένα σου ξέφυγε. Διάβασε την εξήγησή του και θα κάτσει αμέσως.'],
+    ['Πλήρες.','Καθαρή ουσία, διάλυμα, κολλοειδές, εναιώρημα. Την επόμενη εβδομάδα: τι γίνεται ακριβώς όταν κάτι διαλύεται — και αν χάνεται.']
+  ];
+  /* Drawer */
+  var side=document.getElementById('side'),burger=document.getElementById('burger'),scrim=document.getElementById('scrim');
+  function setDrawer(o){side.classList.toggle('open',o);scrim.classList.toggle('on',o);burger.setAttribute('aria-expanded',o?'true':'false');}
+  burger.addEventListener('click',function(){setDrawer(!side.classList.contains('open'));});
+  scrim.addEventListener('click',function(){setDrawer(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+
+  /* Quiz */
+  var answered=0,right=0;
+  var quiz=document.getElementById('quiz');
+  var scoreEl=document.getElementById('score'),scoreBig=document.getElementById('scoreBig'),
+      scoreTitle=document.getElementById('scoreTitle'),scoreText=document.getElementById('scoreText');
+  function build(){
+    quiz.innerHTML=''; answered=0; right=0; scoreEl.classList.remove('show');
+    QS.forEach(function(item,qi){
+      var card=document.createElement('div'); card.className='qcard';
+      var head='<div class="qhead"><span class="qnum">'+(qi+1)+'</span><p class="qtext">'+item.q+'</p></div>';
+      var opts='<div class="opts" role="group" aria-label="Επιλογές ερώτησης '+(qi+1)+'">';
+      item.opts.forEach(function(o,oi){
+        opts+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="mark" aria-hidden="true"></span><span>'+o+'</span></button>';
+      });
+      opts+='</div>';
+      var extra='<button class="hintbtn" data-hint="'+qi+'">Δώσε μου μια βοήθεια</button>'+
+                '<p class="hinttext" id="hint'+qi+'">'+item.hint+'</p>'+
+                '<div class="verdict" id="v'+qi+'"><p class="vt"></p><p class="why">'+item.why+'</p></div>';
+      card.innerHTML=head+opts+extra;
+      quiz.appendChild(card);
+    });
+  }
+  quiz.addEventListener('click',function(e){
+    var hb=e.target.closest('.hintbtn');
+    if(hb){document.getElementById('hint'+hb.dataset.hint).classList.add('show'); hb.remove(); return;}
+    var btn=e.target.closest('.opt');
+    if(!btn||btn.disabled) return;
+    var qi=+btn.dataset.q, oi=+btn.dataset.o, item=QS[qi], card=btn.closest('.qcard');
+    card.querySelectorAll('.opt').forEach(function(b){b.disabled=true;b.classList.add('dim');});
+    var ok=card.querySelector('.opt[data-o="'+item.a+'"]');
+    ok.classList.remove('dim'); ok.classList.add('correct'); ok.querySelector('.mark').textContent='✓';
+    var v=document.getElementById('v'+qi);
+    if(oi===item.a){right++; v.classList.add('ok'); v.querySelector('.vt').textContent=item.ok;}
+    else{btn.classList.remove('dim'); btn.classList.add('incorrect'); btn.querySelector('.mark').textContent='✕';
+         v.classList.add('no'); v.querySelector('.vt').textContent=item.no;}
+    v.classList.add('show');
+    answered++; if(answered===QS.length) finish();
+  });
+  function finish(){
+    scoreBig.textContent=right+' / '+QS.length;
+    var m=FINISH[Math.min(right,5)]||FINISH[0];
+    scoreTitle.textContent=m[0]; scoreText.textContent=m[1];
+    scoreEl.classList.add('show'); scoreEl.scrollIntoView({block:'nearest'});
+  }
+  document.getElementById('quizReset').addEventListener('click',function(){build();document.getElementById('kouiz').scrollIntoView();});
+
+  function doPrint(){window.print();}
+  document.getElementById('printBtn').addEventListener('click',doPrint);
+  document.getElementById('printBtn2').addEventListener('click',doPrint);
+  document.getElementById('clearAll').addEventListener('click',function(){
+    if(!confirm('Να σβηστούν όλα όσα έγραψες σε αυτό το φύλλο;')) return;
+    document.querySelectorAll('main input[type="text"], main textarea').forEach(function(f){f.value='';});
+    document.querySelectorAll('main input[type="text"]').forEach(function(f){f.dispatchEvent(new Event('input',{bubbles:true}));});
+  });
+  build();
+
+})();
+</script>
+</body>
+</html>
